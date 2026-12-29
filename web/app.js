@@ -252,8 +252,10 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
+  var sheetTimer = null;
   function openSheet(html, bind) {
     var root = $('#sheetRoot'), sheet = $('#sheet');
+    clearTimeout(sheetTimer);
     sheet.innerHTML = html;
     sheet.scrollTop = 0;
     root.classList.remove('hidden');
@@ -265,9 +267,16 @@
   function closeSheet() {
     var root = $('#sheetRoot');
     if (root.classList.contains('hidden')) return;
+    /* 立即移除 show：遮罩停止拦截点击（CSS 中未带 show 的 .overlay 不接收事件），
+       等收起动画结束后再彻底加上 hidden 并清空内容，避免残留透明层挡住整页。 */
     root.classList.remove('show');
     root.setAttribute('aria-hidden', 'true');
-    setTimeout(function () { if (!root.classList.contains('show')) $('#sheet').innerHTML = ''; }, 230);
+    clearTimeout(sheetTimer);
+    sheetTimer = setTimeout(function () {
+      if (root.classList.contains('show')) return;
+      root.classList.add('hidden');
+      $('#sheet').innerHTML = '';
+    }, 240);
   }
   function confirmDialog(message, onOk, okText, title) {
     var root = $('#dialogRoot'), dlg = $('#dialog');
@@ -324,10 +333,15 @@
       b.onclick = function () { switchTab(b.getAttribute('data-tab')); };
     });
   }
+  function tabIndex(id) {
+    for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return i;
+    return -1;
+  }
   function switchTab(tab) {
     if (state.tab === tab) { window.scrollTo(0, 0); return; }
+    var dir = tabIndex(tab) >= tabIndex(state.tab) ? 1 : -1;
     state.tab = tab;
-    render();
+    render({ type: 'tab', dir: dir });
     window.scrollTo(0, 0);
   }
   function updateRowHeight() {
@@ -336,7 +350,25 @@
     h = Math.max(42, Math.min(64, h));
     document.documentElement.style.setProperty('--row-h', h + 'px');
   }
-  function render() {
+  var viewAnimTimer = null;
+  var VIEW_ANIM_CLASSES = ['anim-tab-next', 'anim-tab-prev', 'anim-week-next', 'anim-week-prev'];
+  /* 页面 / 周次切换转场：type 为 'tab'（底部导航）或 'week'（上一周 / 下一周），dir 1 表示向右翻、-1 表示向左翻 */
+  function playViewAnim(anim) {
+    var view = $('#view');
+    if (!view) return;
+    var cls = '';
+    if (anim && anim.dir) {
+      if (anim.type === 'tab') cls = anim.dir > 0 ? 'anim-tab-next' : 'anim-tab-prev';
+      else if (anim.type === 'week') cls = anim.dir > 0 ? 'anim-week-next' : 'anim-week-prev';
+    }
+    for (var i = 0; i < VIEW_ANIM_CLASSES.length; i++) view.classList.remove(VIEW_ANIM_CLASSES[i]);
+    clearTimeout(viewAnimTimer);
+    if (!cls) return;
+    void view.offsetWidth; /* 强制回流以重新触发动画 */
+    view.classList.add(cls);
+    viewAnimTimer = setTimeout(function () { view.classList.remove(cls); }, 420);
+  }
+  function render(anim) {
     var view = $('#view');
     if (state.tab === 'timetable') { view.innerHTML = timetableHTML(); bindTimetable(); }
     else if (state.tab === 'agenda') { view.innerHTML = agendaHTML(); bindAgenda(); }
@@ -344,6 +376,7 @@
     else { view.innerHTML = settingsHTML(); bindSettings(); }
     renderNav();
     updateRowHeight();
+    playViewAnim(anim);
   }
 
   /* Android 返回键：先关闭弹层，再从其他页回到课表，最后才退出 */
@@ -451,8 +484,9 @@
       toast(nw === 1 ? '已经是第1周啦' : '已经是最后一周啦');
       return;
     }
+    var dir = nw > state.viewWeek ? 1 : -1;
     state.viewWeek = nw;
-    render();
+    render({ type: 'week', dir: dir });
   }
 
   function bindTimetable() {
@@ -466,7 +500,12 @@
     var today = $('#btnToday');
     if (today) today.onclick = function () {
       var info = semesterInfo();
-      if (info.inSem) { state.viewWeek = info.week; render(); window.scrollTo(0, 0); }
+      if (info.inSem) {
+        var dir = info.week > state.viewWeek ? 1 : (info.week < state.viewWeek ? -1 : 0);
+        state.viewWeek = info.week;
+        render({ type: 'week', dir: dir });
+        window.scrollTo(0, 0);
+      }
     };
     /* 左右滑动切换周次 */
     var sx = 0, sy = 0, st = 0, tracking = false;
@@ -511,9 +550,11 @@
     openSheet(html, function (root) {
       $$('.week-tile', root).forEach(function (tile) {
         tile.onclick = function () {
-          state.viewWeek = parseInt(tile.getAttribute('data-week'), 10);
+          var nw = parseInt(tile.getAttribute('data-week'), 10);
+          var dir = nw > state.viewWeek ? 1 : (nw < state.viewWeek ? -1 : 0);
+          state.viewWeek = nw;
           closeSheet();
-          render();
+          render({ type: 'week', dir: dir });
         };
       });
     });
@@ -955,7 +996,7 @@
 
       '<div class="card about">' +
         '<div class="about-logo">🍬</div>' +
-        '<div><b>TIMETABLE <small>v1.0.1</small></b>' +
+      '<div><b>TIMETABLE <small>v1.0.2</small></b>' +
         '<p>离线可用 · 完全免费 · 数据只保存在本机<br>内置：电子科技大学 2026-2027 学年第二学期</p></div>' +
       '</div>' +
     '</div>';
