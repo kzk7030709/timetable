@@ -191,7 +191,7 @@
   }
 
   /* ---------------- 状态 / 存储 ---------------- */
-  var state = { data: null, viewWeek: 1, tab: 'timetable', editing: null, editingId: null, pendingImport: null };
+  var state = { data: null, viewWeek: 1, tab: 'timetable', editing: null, editingId: null, pendingImport: null, widgetBg: null, widgetBgImporting: false };
   var toastTimer = null;
 
   function loadData() {
@@ -1252,6 +1252,12 @@
       '</div>' +
 
       '<div class="card">' +
+        '<div class="card-head"><h2>卡片背景</h2><span class="card-hint" id="widgetBgCount">相册照片 · 最多 10 张</span></div>' +
+        '<div class="card-hint widget-desc">从相册选照片作为 4×2 桌面卡片的背景，最多保存 10 张；点选任意一张设为当前背景。</div>' +
+        '<div id="widgetBgBody" class="wb-body" aria-live="polite"><div class="wb-empty">正在读取卡片背景…</div></div>' +
+      '</div>' +
+
+      '<div class="card">' +
         '<div class="card-head"><h2>数据管理</h2><span class="card-hint">JSON 备份，可迁移或恢复</span></div>' +
         '<div class="data-grid">' +
           '<button type="button" class="data-btn" data-act="all"><b>导出完整备份</b><span>课程 + 待办 + 校历 + 时间 + 设置</span></button>' +
@@ -1265,7 +1271,7 @@
 
       '<div class="card about">' +
         '<div class="about-logo">🍬</div>' +
-      '<div><b>TIMETABLE <small>v1.0.3</small></b>' +
+        '<div><b>TIMETABLE <small>v1.0.4</small></b>' +
         '<p>离线可用 · 完全免费 · 数据只保存在本机<br>内置：电子科技大学 2026-2027 学年第二学期</p></div>' +
       '</div>' +
     '</div>';
@@ -1302,6 +1308,12 @@
       setTimeout(updateWidgetStatusText, 800);
     };
     updateWidgetStatusText();
+    var wb = $('#widgetBgBody');
+    if (wb) {
+      wb.onclick = onWidgetBgClick;
+      wb.onchange = onWidgetBgChange;
+    }
+    refreshWidgetBg();
     $$('.data-btn').forEach(function (b) {
       b.onclick = function () { handleDataAction(b.getAttribute('data-act')); };
     });
@@ -1812,6 +1824,163 @@
     try { n = parseInt(bridge.getWidgetCount(), 10) || 0; } catch (e) { n = 0; }
     el.textContent = n > 0 ? ('已在桌面添加 ' + n + ' 张卡片 · 可再次点击继续添加') : '尚未添加卡片 · 点击上方按钮，把待办和课程放到桌面';
   }
+  /* ---------------- 桌面卡片背景（相册照片，最多 10 张） ---------------- */
+  function widgetBgBridge() {
+    var b = window.AndroidBridge;
+    return (b && typeof b.getWidgetBackgrounds === 'function' && typeof b.pickWidgetBackgrounds === 'function') ? b : null;
+  }
+  function normalizeWidgetBg(raw) {
+    var out = { photos: [], activeId: '', currentId: '', rotate: false, max: 10, supported: true };
+    if (!raw || typeof raw !== 'object') return out;
+    var max = parseInt(raw.max, 10); if (!(max > 0)) max = 10; if (max > 10) max = 10;
+    out.max = max;
+    out.rotate = !!raw.rotate;
+    out.activeId = (typeof raw.activeId === 'string') ? raw.activeId : '';
+    out.currentId = (typeof raw.currentId === 'string') ? raw.currentId : '';
+    if (Array.isArray(raw.photos)) {
+      var seen = {};
+      for (var i = 0; i < raw.photos.length && out.photos.length < max; i++) {
+        var p = raw.photos[i]; if (!p || typeof p !== 'object') continue;
+        var id = String(p.id == null ? '' : p.id), thumb = String(p.thumb == null ? '' : p.thumb);
+        if (!id || seen[id] || thumb.indexOf('data:image/') !== 0) continue;
+        seen[id] = true; out.photos.push({ id: id, thumb: thumb });
+      }
+    }
+    if (!out.photos.length) { out.activeId = ''; out.currentId = ''; out.rotate = false; }
+    else {
+      if (!out.photos.some(function (p) { return p.id === out.activeId; })) out.activeId = '';
+      /* 没有选中任何照片 = 当前是马卡龙原色，此时不轮换 */
+      if (!out.activeId) out.rotate = false;
+      if (!out.photos.some(function (p) { return p.id === out.currentId; })) out.currentId = out.activeId;
+    }
+    return out;
+  }
+  function refreshWidgetBg() {
+    var b = widgetBgBridge();
+    if (!b) {
+      state.widgetBg = { photos: [], activeId: '', currentId: '', rotate: false, max: 10, supported: false };
+    } else {
+      try {
+        var raw = b.getWidgetBackgrounds();
+        var parsed = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+        state.widgetBg = normalizeWidgetBg(parsed);
+      } catch (e) {
+        state.widgetBg = normalizeWidgetBg(null);
+      }
+    }
+    renderWidgetBgSection();
+  }
+  function renderWidgetBgSection() {
+    var body = $('#widgetBgBody'); if (!body) return;
+    var bg = state.widgetBg;
+    var countEl = $('#widgetBgCount');
+    var preview = document.querySelector('.widget-preview');
+    if (!bg || bg.supported === false) {
+      if (countEl) countEl.textContent = '相册照片 · 仅 App 可用';
+      body.innerHTML = '<div class="wb-empty">相册背景需在 TIMETABLE Android App 中设置；网页版会继续使用马卡龙彩色背景。</div>';
+      if (preview) { preview.style.backgroundImage = ''; preview.style.backgroundSize = ''; preview.style.backgroundPosition = ''; }
+      return;
+    }
+    var photos = bg.photos || [], n = photos.length, max = bg.max || 10;
+    if (countEl) countEl.textContent = '相册照片 · ' + n + ' / ' + max;
+    var html = '<div class="wb-grid">';
+    html += '<button type="button" class="wb-tile wb-orig' + (!bg.activeId ? ' is-active' : '') + '" data-bg-pick="" aria-label="马卡龙原色背景" aria-pressed="' + (!bg.activeId ? 'true' : 'false') + '"><span class="wb-orig-text">马卡龙<br>原色</span>' + (!bg.activeId ? '<span class="wb-check">✓</span>' : '') + '</button>';
+    photos.forEach(function (p) {
+      var active = p.id === bg.activeId, current = p.id === bg.currentId;
+      html += '<div class="wb-tile' + (active ? ' is-active' : '') + '">' +
+        '<button type="button" class="wb-pick" data-bg-pick="' + esc(p.id) + '" aria-label="设为卡片背景" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+          '<img class="wb-img" src="' + esc(p.thumb) + '" alt="" draggable="false">' +
+          (current && bg.rotate ? '<span class="wb-today">今日</span>' : '') +
+          (active ? '<span class="wb-check">✓</span>' : '') +
+        '</button>' +
+        '<button type="button" class="wb-del" data-bg-del="' + esc(p.id) + '" aria-label="删除这张背景照片">×</button>' +
+      '</div>';
+    });
+    if (n < max && !state.widgetBgImporting) {
+      html += '<button type="button" class="wb-add" data-bg-add="1" aria-label="从相册添加背景照片"><span class="wb-add-plus">＋</span><span class="wb-add-text">从相册添加</span></button>';
+    }
+    html += '</div>';
+    if (state.widgetBgImporting) {
+      html += '<div class="wb-loading">正在压缩并保存照片，请稍候…</div>';
+    } else {
+      html += '<div class="card-hint wb-note">' + (n >= max ? '已选满 ' + max + ' 张，删除一张后可以继续添加。' : '可一次选择多张，最多保存 ' + max + ' 张。') + '</div>';
+    }
+    if (n > 0) {
+      html += '<label class="switch-row wb-switch"><span>每天自动换一张</span><input type="checkbox" id="swWgRotate"' + (bg.rotate ? ' checked' : '') + (state.widgetBgImporting ? ' disabled' : '') + '><i class="switch"></i></label>';
+    }
+    body.innerHTML = html;
+    if (preview) {
+      var cur = null;
+      for (var i = 0; i < photos.length; i++) if (photos[i].id === bg.currentId) cur = photos[i];
+      if (cur) {
+        preview.style.backgroundImage = 'linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.22)), url("' + cur.thumb + '")';
+        preview.style.backgroundSize = 'cover';
+        preview.style.backgroundPosition = 'center';
+      } else {
+        preview.style.backgroundImage = '';
+        preview.style.backgroundSize = '';
+        preview.style.backgroundPosition = '';
+      }
+    }
+  }
+  function onWidgetBgClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var bridge = widgetBgBridge();
+    if (!bridge) return;
+    var del = t.closest('[data-bg-del]');
+    if (del) {
+      var delId = del.getAttribute('data-bg-del') || '';
+      if (!delId || state.widgetBgImporting) return;
+      confirmDialog('删除这张卡片背景照片？' + NL + '删除后无法恢复，但可以随时从相册重新添加。', function () {
+        var ok = false;
+        try { ok = !!bridge.removeWidgetBackground(delId); } catch (err) { ok = false; }
+        refreshWidgetBg();
+        toast(ok ? '已删除背景照片' : '删除失败，请重试');
+      }, '删除', '删除背景照片');
+      return;
+    }
+    var add = t.closest('[data-bg-add]');
+    if (add) {
+      if (state.widgetBgImporting) return;
+      var bg = state.widgetBg || { photos: [], max: 10 };
+      if ((bg.photos ? bg.photos.length : 0) >= (bg.max || 10)) { toast('最多保存 10 张背景照片，请先删除一张'); return; }
+      var started = false;
+      try { started = !!bridge.pickWidgetBackgrounds(); } catch (err) { started = false; }
+      if (!started) toast('无法打开相册，请重试');
+      return;
+    }
+    var pick = t.closest('[data-bg-pick]');
+    if (pick) {
+      if (state.widgetBgImporting) return;
+      var id = pick.getAttribute('data-bg-pick') || '';
+      var activeId = (state.widgetBg && state.widgetBg.activeId) || '';
+      var rotating = !!(state.widgetBg && state.widgetBg.rotate);
+      if (id === activeId && !rotating) {
+        toast(id ? '这张已经是当前背景' : '当前已是马卡龙原色背景');
+        return;
+      }
+      var ok = false;
+      try { ok = !!bridge.setWidgetBackground(id); } catch (err) { ok = false; }
+      refreshWidgetBg();
+      if (!ok) { toast('设置背景失败，请重试'); return; }
+      toast(id ? '已设为桌面卡片背景' : '已恢复马卡龙原色背景');
+    }
+  }
+  function onWidgetBgChange(e) {
+    var t = e.target;
+    if (!t || t.id !== 'swWgRotate') return;
+    var bridge = widgetBgBridge(); if (!bridge) return;
+    if (state.widgetBgImporting) { renderWidgetBgSection(); return; }
+    var want = !!t.checked;
+    var called = false;
+    try { bridge.setWidgetBackgroundRotate(want); called = true; } catch (err) { called = false; }
+    refreshWidgetBg();
+    /* 原生返回的是操作后的 rotate 状态（关闭时即 false），成功与否以刷新后的实际状态为准 */
+    var now = !!(state.widgetBg && state.widgetBg.rotate);
+    if (!called || now !== want) { toast('设置每日自动更换失败，请重试'); return; }
+    toast(now ? '已开启：每天从这些照片中自动换一张' : '已关闭：每天自动更换');
+  }
   /* App 回到前台时：读取桌面卡片上的「完成待办」操作并同步回本地数据 */
   function syncFromWidget() {
     var bridge = window.AndroidBridge;
@@ -1851,6 +2020,35 @@
         window.scrollTo(0, 0);
       }
       openTodoEditor(null);
+    } catch (e) { /* 保底 */ }
+  };
+  /* 原生相册选择/导入回调：MainActivity.onActivityResult → importBackgrounds → 这里 */
+  window.__widgetBgImporting = function (on) {
+    try { state.widgetBgImporting = !!on; renderWidgetBgSection(); } catch (e) { /* 保底 */ }
+  };
+  window.__widgetBgPicked = function (raw) {
+    try {
+      state.widgetBgImporting = false;
+      var res = null;
+      if (typeof raw === 'string') { try { res = JSON.parse(raw); } catch (e2) { res = null; } } else res = raw;
+      if (res && typeof res === 'object') {
+        if (res.state) state.widgetBg = normalizeWidgetBg(res.state);
+        else refreshWidgetBg();
+        renderWidgetBgSection();
+        if (!res.ok) {
+          toast(res.error ? String(res.error) : '没有可添加的照片');
+        } else {
+          var added = parseInt(res.added, 10) || 0;
+          var failed = parseInt(res.failed, 10) || 0;
+          var msg = '已添加 ' + added + ' 张背景照片';
+          if (res.limitReached) msg += '（已达上限 ' + ((state.widgetBg && state.widgetBg.max) || 10) + ' 张，其余已忽略）';
+          else if (failed > 0) msg += '，' + failed + ' 张无法读取';
+          toast(msg);
+        }
+      } else {
+        refreshWidgetBg();
+        toast('照片导入失败，请重试');
+      }
     } catch (e) { /* 保底 */ }
   };
 
