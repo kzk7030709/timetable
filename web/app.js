@@ -164,8 +164,30 @@
       settings: Object.assign({}, def.settings, (obj.settings && typeof obj.settings === 'object') ? obj.settings : {}),
       calendar: normalizeCalendar(obj.calendar, def.calendar),
       periods: normalizePeriods(obj.periods, def.periods),
+      todos: normalizeTodos(obj.todos),
       courses: normalizeCourses(obj.courses, def.courses)
     };
+  }
+
+  function normalizeTodos(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (t, idx) {
+      if (!t || typeof t !== 'object') return;
+      var text = String(t.text == null ? '' : t.text).trim();
+      if (!text) return;
+      if (text.length > 80) text = text.slice(0, 80);
+      if (!isValidDateStr(t.date)) return;
+      out.push({
+        id: t.id ? String(t.id) : ('td' + Date.now().toString(36) + idx + Math.floor(Math.random() * 900 + 100)),
+        text: text,
+        date: t.date,
+        done: !!t.done,
+        createdAt: (typeof t.createdAt === 'number' && isFinite(t.createdAt)) ? t.createdAt : Date.now(),
+        doneAt: (typeof t.doneAt === 'number' && isFinite(t.doneAt)) ? t.doneAt : 0
+      });
+    });
+    return out;
   }
 
   /* ---------------- 状态 / 存储 ---------------- */
@@ -177,7 +199,21 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var obj = JSON.parse(raw);
-        if (obj && typeof obj === 'object') return normalizeData(obj);
+        if (obj && typeof obj === 'object') {
+          var data = normalizeData(obj);
+          /* 旧版默认作息：第9–12节从19:30开始；若用户没有自定义过这四节，自动迁移到19:00的新作息 */
+          var oldNight = [['19:30', '20:15'], ['20:20', '21:05'], ['21:10', '21:55'], ['22:00', '22:45']];
+          var rawP = Array.isArray(obj.periods) ? obj.periods : [];
+          var isLegacy = rawP.length === PERIOD_COUNT;
+          for (var i = 0; isLegacy && i < 4; i++) {
+            var rp = rawP[8 + i] || {};
+            if (rp.start !== oldNight[i][0] || rp.end !== oldNight[i][1]) isLegacy = false;
+          }
+          if (isLegacy) {
+            for (var k = 0; k < 4; k++) data.periods[8 + k] = clone(window.DEFAULT_DATA.periods[8 + k]);
+          }
+          return data;
+        }
       }
     } catch (e) { /* 忽略损坏数据，回退到内置数据 */ }
     return clone(window.DEFAULT_DATA);
@@ -185,6 +221,7 @@
   function saveData() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); }
     catch (e) { toast('保存失败：本机存储不可用'); }
+    pushWidgetSnapshot();
   }
 
   /* ---------------- 学期 / 周次 ---------------- */
@@ -313,21 +350,25 @@
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg>',
     sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>',
-    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    todo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 12l2.6 2.6L16 8.8"/></svg>'
   };
 
   /* ---------------- 导航 / 渲染入口 ---------------- */
   var TABS = [
     { id: 'agenda', label: '日程', icon: 'agenda' },
     { id: 'timetable', label: '课表', icon: 'grid' },
+    { id: 'todo', label: '待办', icon: 'todo' },
     { id: 'courses', label: '课程', icon: 'list' },
     { id: 'settings', label: '设置', icon: 'sliders' }
   ];
   function renderNav() {
     var nav = $('#nav');
+    var pending = state.data.todos.filter(function (t) { return !t.done; }).length;
     nav.innerHTML = TABS.map(function (t) {
+      var dot = (t.id === 'todo' && pending > 0) ? '<i class="nav-dot">' + (pending > 9 ? '9+' : pending) + '</i>' : '';
       return '<button type="button" class="nav-item ' + (state.tab === t.id ? 'active' : '') + '" data-tab="' + t.id + '">' +
-        '<span class="nav-ic">' + ICON[t.icon] + '</span><span>' + t.label + '</span></button>';
+        '<span class="nav-ic">' + ICON[t.icon] + dot + '</span><span>' + t.label + '</span></button>';
     }).join('');
     $$('.nav-item', nav).forEach(function (b) {
       b.onclick = function () { switchTab(b.getAttribute('data-tab')); };
@@ -372,6 +413,7 @@
     var view = $('#view');
     if (state.tab === 'timetable') { view.innerHTML = timetableHTML(); bindTimetable(); }
     else if (state.tab === 'agenda') { view.innerHTML = agendaHTML(); bindAgenda(); }
+    else if (state.tab === 'todo') { view.innerHTML = todoHTML(); bindTodo(); }
     else if (state.tab === 'courses') { view.innerHTML = coursesHTML(); bindCourses(); }
     else { view.innerHTML = settingsHTML(); bindSettings(); }
     renderNav();
@@ -421,6 +463,7 @@
     }).join('');
     var cols = '';
     for (var day = 1; day <= 7; day++) cols += dayColumnHTML(day, week);
+    var weekTodos = weekTodoBarHTML(week, ws);
     return '<div class="timetable-page">' +
       '<header class="tt-head">' +
         '<div class="tt-title-wrap">' +
@@ -432,6 +475,7 @@
           '<button class="icon-btn accent" id="btnAddCourse" type="button" aria-label="添加课程" title="添加课程">' + ICON.plus + '</button>' +
         '</div>' +
       '</header>' +
+      weekTodos +
       '<div class="day-head"><div class="day-head-corner"></div>' + heads + '</div>' +
       '<div class="timetable" id="timetable">' +
         '<div class="grid-body">' +
@@ -478,6 +522,33 @@
       '</button>';
   }
 
+  /* 课表上的本周待办：按日期列出，点一下即可完成 / 恢复 */
+  function weekTodoBarHTML(week, ws) {
+    var from = ymd(ws), to = ymd(addDays(ws, 6));
+    var list = state.data.todos.filter(function (t) { return t.date >= from && t.date <= to; })
+      .sort(function (a, b) {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+    if (!list.length) return '';
+    var pending = list.filter(function (t) { return !t.done; }).length;
+    var chips = list.map(function (t) {
+      var d = parseDate(t.date);
+      var idx = Math.round((d.getTime() - ws.getTime()) / 86400000);
+      var dayLabel = (idx >= 0 && idx < 7) ? DAY_NAMES[idx] : mdShort(d);
+      return '<button type="button" class="todo-chip ' + (t.done ? 'done' : '') + '" data-todo="' + esc(t.id) + '" aria-pressed="' + (t.done ? 'true' : 'false') + '" title="' + (t.done ? '点击恢复为未完成' : '点击标记为已完成') + '">' +
+        '<span class="todo-chip-day">' + esc(dayLabel) + '</span>' +
+        '<span class="todo-mini-check">✓</span>' +
+        '<span class="todo-chip-text">' + esc(t.text) + '</span>' +
+      '</button>';
+    }).join('');
+    return '<section class="week-todo-box" aria-label="本周待办">' +
+      '<div class="week-todo-head"><b>📝 本周待办</b><small>' + (pending ? pending + ' 项未完成' : '全部完成啦') + '</small></div>' +
+      '<div class="week-todo-list">' + chips + '</div>' +
+    '</section>';
+  }
+
   function changeWeek(nw) {
     nw = clampWeek(nw);
     if (nw === state.viewWeek) {
@@ -494,6 +565,9 @@
     if (!area) return;
     $$('#timetable .blk').forEach(function (b) {
       b.onclick = function () { openCourseDetail(b.getAttribute('data-cid')); };
+    });
+    $$('.todo-chip').forEach(function (c) {
+      c.onclick = function () { toggleTodo(c.getAttribute('data-todo'), false); };
     });
     var pick = $('#btnPickWeek'); if (pick) pick.onclick = openWeekPicker;
     var add = $('#btnAddCourse'); if (add) add.onclick = function () { openCourseEditor(null); };
@@ -939,6 +1013,189 @@
     });
   }
 
+  /* ---------------- 待办 ---------------- */
+  function todoById(id) {
+    var list = state.data.todos;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function todoDayLabel(key) {
+    var todayKey = ymd(new Date());
+    var tomorrow = ymd(addDays(new Date(), 1));
+    if (key === todayKey) return '今天';
+    if (key === tomorrow) return '明天';
+    var d = parseDate(key);
+    return md(d) + ' · ' + DAY_NAMES[(d.getDay() + 6) % 7];
+  }
+  function todoItemHTML(t) {
+    var todayKey = ymd(new Date());
+    var overdue = !t.done && t.date < todayKey;
+    var meta = t.done ? ('已完成' + (t.date ? ' · ' + md(parseDate(t.date)) : '')) : (todoDayLabel(t.date) + (overdue ? ' · 已过期' : ''));
+    return '<div class="todo-item ' + (t.done ? 'done' : '') + (overdue ? ' overdue' : '') + '" data-tid="' + esc(t.id) + '">' +
+      '<button type="button" class="todo-check" data-act="toggle" aria-label="' + (t.done ? '恢复为未完成' : '标记为已完成') + '" aria-pressed="' + (t.done ? 'true' : 'false') + '">✓</button>' +
+      '<button type="button" class="todo-body" data-act="edit">' +
+        '<span class="todo-text">' + esc(t.text) + '</span>' +
+        '<span class="todo-meta">' + esc(meta) + '</span>' +
+      '</button>' +
+      '<button type="button" class="todo-del" data-act="delete" aria-label="删除待办" title="删除">✕</button>' +
+    '</div>';
+  }
+  function todoHTML() {
+    var list = state.data.todos;
+    var todayKey = ymd(new Date());
+    var undone = list.filter(function (t) { return !t.done; }).sort(function (a, b) {
+      var ao = a.date < todayKey, bo = b.date < todayKey;
+      if (ao !== bo) return ao ? 1 : -1;
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+    var done = list.filter(function (t) { return t.done; }).sort(function (a, b) {
+      return (b.doneAt || 0) - (a.doneAt || 0);
+    });
+    var out = '<div class="todo-page">' +
+      '<div class="page-head"><div><h1 class="page-title">待办</h1><div class="page-sub">' +
+        (undone.length ? '有 ' + undone.length + ' 件事等着你，慢慢来～' : '没有未完成的待办，今天也清清爽爽') +
+      '</div></div>' +
+      '<button type="button" class="round-add" id="btnNewTodoPage" aria-label="新建待办" title="新建待办">＋</button></div>' +
+      '<form class="quick-add" id="quickTodoForm" autocomplete="off">' +
+        '<input type="text" id="quickTodoText" maxlength="80" placeholder="记下一件要做的事…" aria-label="待办内容">' +
+        '<div class="quick-add-row">' +
+          '<input type="date" id="quickTodoDate" value="' + todayKey + '" aria-label="待办日期">' +
+          '<button type="submit" class="btn primary quick-add-btn">添加待办</button>' +
+        '</div>' +
+        '<div class="quick-add-hint">默认排在今天，也可以改到其他日期；保存后会显示在课表对应的一周里。</div>' +
+      '</form>';
+    if (!list.length) {
+      out += '<div class="empty-state todo-empty">还没有待办<br>在上面写下一件要做的事，它会出现在课表上，也会显示在桌面卡片里</div></div>';
+      return out;
+    }
+    if (undone.length) {
+      var lastDate = '';
+      out += '<div class="todo-group">';
+      undone.forEach(function (t) {
+        if (t.date !== lastDate) {
+          lastDate = t.date;
+          var isToday = t.date === todayKey;
+          var isPast = t.date < todayKey;
+          out += '<div class="todo-group-head' + (isToday ? ' today' : '') + (isPast ? ' past' : '') + '">' +
+            '<b>' + esc(todoDayLabel(t.date)) + '</b>' +
+            (isToday ? '<span class="today-badge">今天</span>' : (isPast ? '<span class="overdue-badge">已过期</span>' : '')) +
+          '</div>';
+        }
+        out += todoItemHTML(t);
+      });
+      out += '</div>';
+    }
+    if (done.length) {
+      out += '<div class="todo-group done-group">' +
+        '<div class="todo-group-head"><b>已完成</b><span class="done-count">' + done.length + ' 项</span></div>' +
+        done.map(todoItemHTML).join('') + '</div>';
+    }
+    out += '</div>';
+    return out;
+  }
+  function addTodoFromInput(text, date) {
+    var txt = String(text == null ? '' : text).trim();
+    if (!txt) { toast('先写下要做的事吧'); return false; }
+    if (txt.length > 80) txt = txt.slice(0, 80);
+    if (!isValidDateStr(date)) { toast('请选择一个有效的日期'); return false; }
+    state.data.todos.push({
+      id: 'td' + Date.now().toString(36) + Math.floor(Math.random() * 9000 + 1000),
+      text: txt, date: date, done: false, createdAt: Date.now(), doneAt: 0
+    });
+    saveData();
+    return true;
+  }
+  function toggleTodo(id, silent) {
+    var t = todoById(id);
+    if (!t) return;
+    t.done = !t.done;
+    t.doneAt = t.done ? Date.now() : 0;
+    saveData();
+    render();
+    if (!silent) toast(t.done ? '已完成：' + t.text : '已恢复：' + t.text);
+  }
+  function bindTodo() {
+    var form = $('#quickTodoForm');
+    if (form) form.onsubmit = function (e) {
+      e.preventDefault();
+      var textEl = $('#quickTodoText'), dateEl = $('#quickTodoDate');
+      var ok = addTodoFromInput(textEl ? textEl.value : '', dateEl ? dateEl.value : ymd(new Date()));
+      if (ok) {
+        render();
+        window.scrollTo(0, 0);
+        toast('已添加待办，并显示在课表上');
+        var input = $('#quickTodoText'); if (input) input.focus();
+      }
+    };
+    var addBtn = $('#btnNewTodoPage');
+    if (addBtn) addBtn.onclick = function () { openTodoEditor(null); };
+    var page = $('.todo-page');
+    if (!page) return;
+    page.addEventListener('click', function (e) {
+      var hit = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!hit) return;
+      var item = hit.closest('[data-tid]');
+      if (!item) return;
+      var t = todoById(item.getAttribute('data-tid'));
+      if (!t) return;
+      var act = hit.getAttribute('data-act');
+      if (act === 'toggle') { toggleTodo(t.id, false); return; }
+      if (act === 'edit') { openTodoEditor(t); return; }
+      if (act === 'delete') {
+        confirmDialog('确定删除待办「' + t.text + '」吗？' + NL + '删除后课表上的待办和桌面卡片也会同步移除。', function () {
+          var idx = state.data.todos.indexOf(t);
+          if (idx >= 0) state.data.todos.splice(idx, 1);
+          saveData();
+          render();
+          toast('已删除待办');
+        }, '删除', '删除待办');
+      }
+    });
+  }
+  function openTodoEditor(todo) {
+    var editing = !!todo;
+    var t = editing ? todo : { text: '', date: ymd(new Date()) };
+    var html = sheetHeader(editing ? '编辑待办' : '新建待办', editing ? '修改内容或日期，保存后同步到课表和桌面卡片' : '新增待办并显示在课表上') +
+      '<div class="form">' +
+        '<label class="field"><span>待办内容</span><input type="text" id="todoEditText" maxlength="80" placeholder="例如：交电路实验报告" value="' + esc(t.text) + '"></label>' +
+        '<label class="field"><span>日期（会显示在当天所在周的课表上）</span><input type="date" id="todoEditDate" value="' + esc(t.date) + '"></label>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button type="button" class="btn ghost" data-close>取消</button>' +
+        '<button type="button" class="btn primary" id="btnSaveTodo">' + (editing ? '保存修改' : '添加待办') + '</button>' +
+      '</div>';
+    openSheet(html, function (root) {
+      var input = root.querySelector('#todoEditText');
+      root.querySelector('#btnSaveTodo').onclick = function () {
+        var txt = String(input.value || '').trim();
+        var date = root.querySelector('#todoEditDate').value;
+        if (!txt) { toast('先写下要做的事吧'); if (input) input.focus(); return; }
+        if (!isValidDateStr(date)) { toast('请选择一个有效的日期'); return; }
+        if (editing) {
+          todo.text = txt.slice(0, 80);
+          todo.date = date;
+          saveData();
+          closeSheet();
+          render();
+          toast('待办已更新');
+        } else {
+          if (!addTodoFromInput(txt, date)) return;
+          closeSheet();
+          if (state.tab !== 'todo' && state.tab !== 'timetable') {
+            state.tab = 'todo';
+            render({ type: 'tab', dir: 1 });
+            window.scrollTo(0, 0);
+          } else {
+            render();
+          }
+          toast('已添加待办，并显示在课表上');
+        }
+      };
+      if (input && !editing) setTimeout(function () { try { input.focus(); } catch (e) { } }, 260);
+    });
+  }
+
 
   /* ---------------- 设置 ---------------- */
   function settingsHTML() {
@@ -983,9 +1240,21 @@
       '</div>' +
 
       '<div class="card">' +
+        '<div class="card-head"><h2>桌面卡片</h2><span class="card-hint">4 × 2 · 马卡龙彩色</span></div>' +
+        '<div class="widget-preview" aria-hidden="true">' +
+          '<div class="wp-head"><span>3月18日 · 周四</span><span class="wp-tag">待办</span></div>' +
+          '<div class="wp-row"><span class="wp-check">✓</span><span class="wp-text">交电路实验报告</span></div>' +
+          '<div class="wp-row"><span class="wp-check">✓</span><span class="wp-text">复习微积分 II</span></div>' +
+        '</div>' +
+        '<div class="card-hint widget-desc">当天有待办时优先显示待办，可在卡片上直接点 ✓ 完成，或点「新建」快速添加；当天没有待办则显示最新课程；既没有待办也没有课程时显示「无待办事项」。</div>' +
+        '<button type="button" class="btn primary full" id="btnPinWidget">＋ 添加 4×2 桌面卡片</button>' +
+        '<div class="widget-status" id="widgetStatus"></div>' +
+      '</div>' +
+
+      '<div class="card">' +
         '<div class="card-head"><h2>数据管理</h2><span class="card-hint">JSON 备份，可迁移或恢复</span></div>' +
         '<div class="data-grid">' +
-          '<button type="button" class="data-btn" data-act="all"><b>导出完整备份</b><span>课程 + 校历 + 时间 + 设置</span></button>' +
+          '<button type="button" class="data-btn" data-act="all"><b>导出完整备份</b><span>课程 + 待办 + 校历 + 时间 + 设置</span></button>' +
           '<button type="button" class="data-btn" data-act="courses"><b>仅导出课表</b><span>全部课程与上课时段</span></button>' +
           '<button type="button" class="data-btn" data-act="calendar"><b>仅导出校历</b><span>学期、假期与作息时间</span></button>' +
           '<button type="button" class="data-btn" data-act="import"><b>导入数据</b><span>选择文件或粘贴 JSON</span></button>' +
@@ -996,7 +1265,7 @@
 
       '<div class="card about">' +
         '<div class="about-logo">🍬</div>' +
-      '<div><b>TIMETABLE <small>v1.0.2</small></b>' +
+      '<div><b>TIMETABLE <small>v1.0.3</small></b>' +
         '<p>离线可用 · 完全免费 · 数据只保存在本机<br>内置：电子科技大学 2026-2027 学年第二学期</p></div>' +
       '</div>' +
     '</div>';
@@ -1019,13 +1288,27 @@
       render();
       toast(sw2.checked ? '已开启：课程方块显示教师' : '已关闭：课程方块不显示教师');
     };
+    var pin = $('#btnPinWidget');
+    if (pin) pin.onclick = function () {
+      var bridge = window.AndroidBridge;
+      if (!bridge || typeof bridge.requestPinWidget !== 'function') {
+        toast('桌面卡片需在 TIMETABLE Android App 中添加' + NL + '网页版可以先添加到手机主屏幕，或安装 APK 使用桌面卡片');
+        return;
+      }
+      var ok = false;
+      try { ok = !!bridge.requestPinWidget(); } catch (e) { ok = false; }
+      if (ok) toast('请在系统弹窗中确认，把卡片添加到桌面');
+      else toast('当前桌面不支持一键添加' + NL + '请长按桌面空白处 → 小部件 → TIMETABLE');
+      setTimeout(updateWidgetStatusText, 800);
+    };
+    updateWidgetStatusText();
     $$('.data-btn').forEach(function (b) {
       b.onclick = function () { handleDataAction(b.getAttribute('data-act')); };
     });
     var lf = $('#lnkFormat'); if (lf) lf.onclick = openFormatHelp;
     var lr = $('#lnkReset');
     if (lr) lr.onclick = function () {
-      confirmDialog('确定恢复为内置的默认课表与校历吗？' + NL + '你当前修改过的课程、校历、作息时间和设置都会被默认数据替换。' + NL + '建议先「导出完整备份」。', function () {
+      confirmDialog('确定恢复为内置的默认课表与校历吗？' + NL + '你当前修改过的课程、待办、校历、作息时间和设置都会被默认数据替换。' + NL + '建议先「导出完整备份」。', function () {
         state.data = clone(window.DEFAULT_DATA);
         saveData();
         state.viewWeek = initialWeek();
@@ -1176,8 +1459,8 @@
       var msgFull = '将导入完整备份：' + nd.calendar.name + NL +
         '· 学期：' + nd.calendar.startDate + ' 起，共 ' + nd.calendar.totalWeeks + ' 周' + NL +
         '· 假期：' + nd.calendar.holidays.length + ' 个 · 作息：' + nd.periods.length + ' 节' + NL +
-        '· 课程：' + nd.courses.length + ' 门' + NL + NL +
-        '会覆盖当前全部数据（课程、校历、作息时间与显示设置）。是否继续？';
+        '· 课程：' + nd.courses.length + ' 门 · 待办：' + nd.todos.length + ' 条' + NL + NL +
+        '会覆盖当前全部数据（课程、待办、校历、作息时间与显示设置）。是否继续？';
       confirmDialog(msgFull, function () {
         state.data = nd;
         saveData();
@@ -1408,6 +1691,9 @@
       '      { "start": "09:20", "end": "10:05" }',
       '    ],',
       '    "settings": { "showInactive": true, "showTeacher": false },',
+      '    "todos": [',
+      '      { "id": "td01", "text": "交电路实验报告", "date": "2027-03-18", "done": false }',
+      '    ],',
       '    "courses": [',
       '      {',
       '        "id": "c01",',
@@ -1434,7 +1720,8 @@
       '<div class="fmt-note"><b>③ 校历字段</b>：<code>startDate</code> 是第1周周一，格式 <code>YYYY-MM-DD</code>；<code>totalWeeks</code> 为总周数；<code>examWeeks</code> 为考试周数组；<code>holidays</code> 的 <code>start</code> / <code>end</code> 为放假起止日期；<code>notes</code> 为备注字符串数组。</div>' +
       '<div class="fmt-note"><b>④ 作息时间</b>：<code>periods</code> 按第1节到第12节顺序排列，每项 <code>start</code> / <code>end</code> 用 24 小时制 <code>HH:MM</code>；少于 12 项时未写的节次保留默认时间。</div>' +
       '<div class="fmt-note"><b>⑤ 三种导入内容</b>：完整备份 <code>type=full</code>（含 data）；仅课表 <code>type=courses</code>（含 courses 数组）；仅校历 <code>type=calendar</code>（含 calendar，可选 periods）。直接用本应用「导出」得到的文件就是标准格式。</div>' +
-      '<div class="fmt-note"><b>⑥ 颜色 color</b>：<code>pink, rose, coral, peach, butter, sage, mint, aqua, sky, periwinkle, teal, lavender, lilac, sand</code>，省略或填错会自动分配。</div>' +
+      '<div class="fmt-note"><b>⑥ 待办字段</b>：<code>todos</code> 是数组，每项含 <code>text</code>（内容，最多 80 字）、<code>date</code>（显示日期 <code>YYYY-MM-DD</code>）、<code>done</code>（是否已完成）；旧备份没有该字段时会自动置空。</div>' +
+      '<div class="fmt-note"><b>⑦ 颜色 color</b>：<code>pink, rose, coral, peach, butter, sage, mint, aqua, sky, periwinkle, teal, lavender, lilac, sand</code>，省略或填错会自动分配。</div>' +
       '<div class="fmt-note" style="margin-top:6px"><b>完整备份示例</b>（可以复制后改成自己的数据再导入）：</div>' +
       '<div class="fmt-pre">' + esc(sample) + '</div>' +
       '<div class="sheet-actions">' +
@@ -1470,6 +1757,102 @@
       navigator.clipboard.writeText(text).then(function () { toast('已复制到剪贴板'); }, fallback);
     } else fallback();
   }
+
+  /* ---------------- 桌面卡片（Android AppWidget） ---------------- */
+  function widgetBridge() {
+    var b = window.AndroidBridge;
+    return (b && typeof b.updateWidget === 'function') ? b : null;
+  }
+  /* 把整学期每天的课程 + 全部待办打包给原生桌面卡片；卡片自己按手机当天日期挑选要显示的内容 */
+  function buildWidgetSnapshot() {
+    var d = state.data;
+    var start = startOfDay(parseDate(d.calendar.startDate));
+    var days = {};
+    for (var w = 1; w <= d.calendar.totalWeeks; w++) {
+      for (var day = 1; day <= 7; day++) {
+        var items = activeSessionsOn(d.courses, w, day);
+        if (!items.length) continue;
+        var date = addDays(start, (w - 1) * 7 + day - 1);
+        days[ymd(date)] = {
+          sessions: items.map(function (it) {
+            var c = it.course, s = it.session;
+            var p1 = d.periods[s.start - 1], p2 = d.periods[s.end - 1];
+            var col = COLORS[c.color] || COLORS.pink;
+            return {
+              name: c.name, room: s.room || '', startTime: p1.start, endTime: p2.end,
+              startPeriod: s.start, endPeriod: s.end, color: col.bg, colorDeep: col.deep
+            };
+          })
+        };
+      }
+    }
+    var todos = d.todos.map(function (t) {
+      return { id: t.id, text: t.text, date: t.date, done: !!t.done, createdAt: t.createdAt || 0 };
+    }).sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.createdAt - b.createdAt;
+    });
+    return { version: 1, generatedAt: new Date().toISOString(), today: ymd(new Date()), todos: todos, days: days };
+  }
+  function pushWidgetSnapshot() {
+    var bridge = widgetBridge();
+    if (!bridge) return;
+    try { bridge.updateWidget(JSON.stringify(buildWidgetSnapshot())); } catch (e) { /* 桌面卡片更新失败不影响主功能 */ }
+  }
+  function updateWidgetStatusText() {
+    var el = $('#widgetStatus');
+    if (!el) return;
+    var bridge = window.AndroidBridge;
+    if (!bridge || typeof bridge.getWidgetCount !== 'function') {
+      el.textContent = '网页版暂不支持桌面卡片，请在 TIMETABLE Android App 中添加';
+      return;
+    }
+    var n = 0;
+    try { n = parseInt(bridge.getWidgetCount(), 10) || 0; } catch (e) { n = 0; }
+    el.textContent = n > 0 ? ('已在桌面添加 ' + n + ' 张卡片 · 可再次点击继续添加') : '尚未添加卡片 · 点击上方按钮，把待办和课程放到桌面';
+  }
+  /* App 回到前台时：读取桌面卡片上的「完成待办」操作并同步回本地数据 */
+  function syncFromWidget() {
+    var bridge = window.AndroidBridge;
+    if (!bridge) return;
+    if (typeof bridge.consumeWidgetOps === 'function') {
+      var ops = [];
+      try { ops = JSON.parse(bridge.consumeWidgetOps() || '[]') || []; } catch (e) { ops = []; }
+      var changed = 0, firstText = '';
+      for (var i = 0; i < ops.length; i++) {
+        var op = ops[i];
+        if (!op || op.type !== 'complete') continue;
+        var t = todoById(String(op.id));
+        if (t && !t.done) {
+          t.done = true;
+          t.doneAt = Date.now();
+          changed++;
+          if (!firstText) firstText = t.text;
+        }
+      }
+      if (changed) {
+        saveData(); /* 同时把最新状态写回桌面卡片 */
+        render();
+        toast('已从桌面卡片完成：' + firstText + (changed > 1 ? ' 等 ' + changed + ' 项' : ''));
+      } else {
+        pushWidgetSnapshot();
+      }
+    }
+    updateWidgetStatusText();
+  }
+  window.__widgetOnResume = function () { try { syncFromWidget(); } catch (e) { /* 保底 */ } };
+  /* 桌面卡片「＋ 新建」：打开 App 并直接弹出新建待办表单 */
+  window.__widgetOpenComposer = function () {
+    try {
+      if (state.tab !== 'todo') {
+        state.tab = 'todo';
+        render();
+        window.scrollTo(0, 0);
+      }
+      openTodoEditor(null);
+    } catch (e) { /* 保底 */ }
+  };
 
   /* ---------------- 初始化 ---------------- */
   function initGlobalHandlers() {
@@ -1517,6 +1900,7 @@
     state.viewWeek = initialWeek();
     initGlobalHandlers();
     render();
+    syncFromWidget();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

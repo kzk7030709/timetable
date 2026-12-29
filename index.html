@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4effc">
   <title>TIMETABLE · 把大一下的课表装进马卡龙里</title>
-  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与官方作息校历，离线可用，支持课程编辑、日程视图、校历与作息自定义、JSON 导入导出。">
+  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与作息校历，离线可用；支持待办清单、课表待办提醒、4×2 马卡龙桌面卡片、课程编辑、日程视图与 JSON 备份。">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
         <a href="#features">功能</a>
         <a href="#preview">界面预览</a>
         <a href="#install">安装说明</a>
-        <a class="nav-dl" href="dl/macaron-timetable-v1.0.2.apk" download>下载 APK</a>
+        <a class="nav-dl" href="dl/macaron-timetable-v1.0.3.apk" download>下载 APK</a>
       </nav>
     </div>
   </header>
@@ -32,12 +32,12 @@
       <div class="hero-copy">
         <div class="eyebrow"><i class="dot"></i>电子科技大学 · 2026-2027 学年第二学期 · 大一下</div>
         <h1>把大一下的课表，<br><span class="grad">装进一块马卡龙里。</span></h1>
-        <p class="lead">已内置你的 <strong>14 门课程</strong>、官方作息与校历：一周课表、每天日程、课程详情、校历与作息编辑，打开就能用。离线运行，数据只保存在本机。</p>
+        <p class="lead">已内置你的 <strong>14 门课程</strong>、作息与校历：一周课表、写进课表的待办、按天日程、4×2 桌面卡片，打开就能用。离线运行，数据只保存在本机。</p>
         <div class="hero-cta">
-          <a class="btn primary" href="dl/macaron-timetable-v1.0.2.apk" download>
+          <a class="btn primary" href="dl/macaron-timetable-v1.0.3.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
             下载 Android 安装包
-            <span class="btn-sub">v1.0.2 · 182 KB</span>
+            <span class="btn-sub">v1.0.3 · 203 KB</span>
           </a>
           <a class="btn ghost" href="web/index.html">在浏览器里直接打开 <span aria-hidden="true">→</span></a>
         </div>
@@ -51,8 +51,8 @@
 
       <div class="hero-visual">
         <span class="float-chip chip-a">🧁 14 门课已内置</span>
-        <span class="float-chip chip-b">🗓️ 第 17 周考试周</span>
-        <span class="float-chip chip-c">✨ 单双周 · 跳周自动处理</span>
+        <span class="float-chip chip-b">✅ 课表顶部的本周待办</span>
+        <span class="float-chip chip-c">🧩 4×2 桌面卡片</span>
         <div class="phone">
           <span class="notch" aria-hidden="true"></span>
           <img src="assets/shot-timetable.png" alt="TIMETABLE 课表页：第 3 周，2027 年 3 月 15 日至 21 日，每天 12 节" width="1000" height="1904">
@@ -65,13 +65,23 @@
       <div class="section-head">
         <span class="kicker">FEATURES</span>
         <h2>课表该有的样子，它都有</h2>
-        <p>从周一早八到周六调休，从单双周到考试周，一块屏幕看得明明白白。</p>
+        <p>从周一早八到周六调休，从课表里的待办到桌面的 4×2 小卡片，课内课外都安排得明明白白。</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
           <div class="f-icon" style="--c1:#d3e4ff;--c2:#e9dcff">🗓️</div>
           <h3>一周课表，一屏看完</h3>
           <p>每天 12 节，左侧节次与起止时间一一对齐。支持「1-8,10-12」跳周与「2-16双」单双周，按真实周次显示；非本周课程自动淡化，第 6 周清明停课也不会误显示。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#d6f5ee;--c2:#dff0ff">✅</div>
+          <h3>待办写进课表里</h3>
+          <p>在底部正中「待办」写下要做的事，默认排在今天，也可以改到其他日期。未完成、已过期和已完成后分得清清楚楚；本周未完成的待办会出现在课表顶部，点一下就能勾掉。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#ffe0ec;--c2:#e9dcff">🧩</div>
+          <h3>4×2 马卡龙桌面卡片</h3>
+          <p>在「设置 → 桌面卡片」请求添加 2 行 4 列的小部件。当天有待办时优先显示，可直接勾选完成或点「新建待办」；没有待办就显示下一节或正在上的课，都没有时显示「无待办事项」。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#ffe0ec;--c2:#ffe9d6">✨</div>
@@ -91,12 +101,12 @@
         <article class="feature-card">
           <div class="f-icon" style="--c1:#e4dcff;--c2:#d4ecff">📆</div>
           <h3>校历与作息都能改</h3>
-          <p>学期名称、开学日期、总周数、考试周、备注皆可编辑；清明、劳动节、端午等假期会以彩色标签出现在周次选择器里。12 节作息时间也能按校区或个人情况调整。</p>
+          <p>学期名称、开学日期、总周数、考试周、备注皆可编辑；清明、劳动节、端午等假期会以彩色标签出现在周次选择器里。第 9–12 节已调整为 19:00–22:15，12 节作息都能继续改。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#d6f0ff;--c2:#e4dcff">💾</div>
           <h3>本地保存，随时备份</h3>
-          <p>所有修改即时保存在本机，关掉再开也还在。完整备份、仅课表、仅校历三种 JSON 一键导出到手机「下载」文件夹；粘贴文本或选择文件即可恢复，换机也不慌。</p>
+          <p>所有修改即时保存在本机，关掉再开也还在。完整备份、仅课表、仅校历三种 JSON 一键导出到手机「下载」文件夹；粘贴文本或选择文件即可恢复课程、待办、校历和设置，换机也不慌。</p>
         </article>
       </div>
     </section>
@@ -107,12 +117,24 @@
         <div class="section-head">
           <span class="kicker">PREVIEW</span>
           <h2>每一页都好看，也都能打</h2>
-          <p>以下截图均来自应用内真实渲染（演示日期：2027 年 3 月 18 日，第 3 周）。</p>
+          <p>以下截图均来自应用内真实渲染（演示日期：2027 年 3 月 18 日，第 3 周；待办为演示数据，桌面卡片为设置页预览）。</p>
         </div>
         <div class="gallery" role="list" aria-label="应用界面截图">
           <figure class="shot" role="listitem">
             <img src="assets/shot-timetable.png" alt="课表页截图" width="1000" height="1904" loading="lazy">
             <figcaption><b>课表</b><span>7 天 · 12 节 · 非本周淡化</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-timetable-todos.png" alt="课表顶部的本周待办条截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>课表 · 待办条</b><span>本周待办 · 点一下完成</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-todo.png" alt="待办页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>待办</b><span>按日期分组 · 过期/已完成</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-widget.png" alt="设置页中的桌面卡片预览截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>桌面卡片</b><span>4×2 · 设置页预览</span></figcaption>
           </figure>
           <figure class="shot" role="listitem">
             <img src="assets/shot-detail.png" alt="课程详情弹层截图" width="1000" height="1904" loading="lazy">
@@ -135,6 +157,7 @@
             <figcaption><b>周次选择器</b><span>19 周 · 假期与考试角标</span></figcaption>
           </figure>
         </div>
+        <p class="gallery-hint">共 9 张 · 左右滑动或拖动滚动条查看全部</p>
       </div>
     </section>
 
@@ -148,7 +171,7 @@
             <li>
               <span class="num">01</span>
               <div><h3>下载 APK 到手机</h3>
-              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 182 KB，用流量也不心疼。</p></div>
+              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 203 KB，用流量也不心疼。</p></div>
             </li>
             <li>
               <span class="num">02</span>
@@ -161,25 +184,26 @@
               <p>桌面上会出现粉蓝渐变的马卡龙图标。无需注册、无需联网，所有功能离线可用；数据只保存在本机，卸载前记得先导出备份。</p></div>
             </li>
           </ol>
-          <div class="callout"><strong>所有手机都能用</strong>不想装 APK？直接打开 <a href="web/index.html">网页版</a>：iPhone、Android 手机和电脑浏览器都能访问，无需安装，也不依赖同一个 Wi-Fi。网页版同样可以查看课表、日程、编辑校历与导出数据；数据保存在当前浏览器，与手机 App 各自独立。</div>
+          <div class="callout"><strong>所有手机都能用</strong>不想装 APK？直接打开 <a href="web/index.html">网页版</a>：iPhone、Android 手机和电脑浏览器都能访问，无需安装，也不依赖同一个 Wi-Fi。网页版同样可以查看课表与日程、管理待办、编辑校历与导出数据；桌面卡片仅 Android App 支持。数据保存在当前浏览器，与手机 App 各自独立。</div>
         </div>
 
         <aside class="install-card">
           <img src="assets/icon-192.png" alt="TIMETABLE 应用图标" width="96" height="96" class="app-icon">
           <h3>TIMETABLE</h3>
-          <p class="ver">v1.0.2 · Android 7.0 及以上</p>
+          <p class="ver">v1.0.3 · Android 7.0 及以上</p>
           <dl class="meta">
-            <div><dt>安装包大小</dt><dd>182 KB（186,679 字节）</dd></div>
+            <div><dt>安装包大小</dt><dd>203 KB（208,173 字节）</dd></div>
             <div><dt>应用包名</dt><dd><code>com.kzk.macarontt</code></dd></div>
+            <div><dt>桌面卡片</dt><dd>4×2 系统小部件 · Android 7.0+</dd></div>
             <div><dt>签名证书</dt><dd>自签名 · RSA 2048</dd></div>
             <div><dt>联网权限</dt><dd>无 · 完全离线</dd></div>
             <div><dt>敏感权限</dt><dd>仅 Android 9 及以下用于导出到「下载」</dd></div>
           </dl>
-          <a class="btn primary block" href="dl/macaron-timetable-v1.0.2.apk" download>
+          <a class="btn primary block" href="dl/macaron-timetable-v1.0.3.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-            下载 APK（182 KB）
+            下载 APK（203 KB）
           </a>
-          <p class="sha">SHA-256 · f3491117d0a3a722279d60659e0afe7c5a4817e920a43b3d43f6d6ab3971e5de</p>
+          <p class="sha">SHA-256 · 9eb8915ff26765f756aa8056e73cf956633a53d032c40a5e9b18c022ef400680</p>
         </aside>
       </div>
     </section>
@@ -197,11 +221,20 @@
         </details>
         <details>
           <summary>换手机或重装后，课表还在吗？</summary>
-          <p>卸载应用会同时清除本地数据。建议在「设置 → 数据管理」里点「导出完整备份」，文件会保存到手机「下载」文件夹；换机或重装后点「导入数据」，选择文件或粘贴 JSON 内容即可恢复全部课程、校历、作息和显示设置。</p>
+          <p>卸载应用会同时清除本地数据。建议在「设置 → 数据管理」里点「导出完整备份」，文件会保存到手机「下载」文件夹；换机或重装后点「导入数据」，选择文件或粘贴 JSON 内容即可恢复全部课程、待办、校历、作息和显示设置。</p>
+        </details>
+        <details>
+          <summary>待办怎么用？会出现在哪里？</summary>
+          <p>底部正中就是「待办」：输入内容，日期默认今天，也可以改到其他日期，再点「添加待办」。未完成的待办按日期分组，已过期的会标出「已过期」；勾掉后进入「已完成」分组，可以随时恢复、编辑或删除。只要待办日期落在当前查看的那一周，未完成的待办就会出现在课表顶部的「本周待办」里，点一下即可完成或恢复。日程页只列课程，不列待办。</p>
+        </details>
+        <details>
+          <summary>4×2 桌面卡片怎么添加？卡片上显示什么？</summary>
+          <p>在 App 里打开「设置 → 桌面卡片」，点「添加 4×2 桌面卡片」：Android 8.0 及以上会弹出系统确认框；如果系统或桌面不支持一键添加（包括 Android 7.x），请长按桌面空白处 → 小部件 / 添加小部件 → 找到 TIMETABLE，把 4×2 卡片拖到桌面。卡片按星期几换马卡龙底色：当天有未完成待办时优先显示（最多两条），点左侧圆圈可完成，点「＋ 新建待办」可直接填写；当天没有未完成待办时，显示正在上、下一节或今日最后一节课程；当天既无待办也无课时显示「无待办事项」。点击卡片其它区域会打开 TIMETABLE。</p>
+          <p>卡片由系统按桌面组件周期刷新，课程状态切换可能有一小段延迟；打开 App、增删待办或完成待办后会立即同步。网页版没有桌面卡片。</p>
         </details>
         <details>
           <summary>怎么修改课程、校历或作息时间？</summary>
-          <p>课表页点击任意课程方块即可看详情，点「编辑」修改课程名、教师、代码、颜色、各时段的星期、节次、周次和教室；「设置 → 编辑校历」可改学期名称、开学日期、总周数、考试周、备注与节假日；「设置 → 修改时间」可调整 12 节作息。保存后立即生效并持久化。</p>
+          <p>课表页点击任意课程方块即可看详情，点「编辑」修改课程名、教师、代码、颜色、各时段的星期、节次、周次和教室；「设置 → 编辑校历」可改学期名称、开学日期、总周数、考试周、备注与节假日；「设置 → 修改时间」可调整 12 节作息；待办在「待办」页点文字即可编辑内容与日期。保存后立即生效并持久化。</p>
         </details>
         <details>
           <summary>周次里的「2-16双」「1-8,10-12」是什么意思？</summary>
@@ -217,7 +250,7 @@
         </details>
         <details>
           <summary>课表数据准确吗？</summary>
-          <p>课表按你提供的大一下学期课表截图整理：2026-2027 学年第二学期共 19 周，教学周 1–16 周，第 17 周为考试周，第 18–19 周为创新实践与国际教育周；作息采用学校官方时间（第 1 节 08:30 起，第 12 节 22:45 结束）。如学校临时调课，直接在 App 内编辑即可。</p>
+          <p>课表按你提供的课表与校历截图整理：2026-2027 学年第二学期共 19 周，教学周 1–16 周，第 17 周为考试周，第 18–19 周为创新实践与国际教育周；第 6 周周一清明停课已处理。白天作息采用学校官方时间（第 1 节 08:30–09:15，至第 8 节 17:10–17:55）；从 v1.0.3 起，第 9–12 节按你的要求调整为 19:00–22:15（第 9 节 19:00–19:45、第 10 节 19:50–20:35、第 11 节 20:40–21:25、第 12 节 21:30–22:15），可在「设置 → 修改时间」里随时改回官方版本或自定义。如学校临时调课，直接在 App 内编辑即可。</p>
         </details>
       </div>
     </section>
@@ -227,10 +260,10 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/icon-192.png" alt="" width="28" height="28">
-        <span>TIMETABLE v1.0.2 · 为电子科技大学大一下学期定制</span>
+        <span>TIMETABLE v1.0.3 · 为电子科技大学大一下学期定制</span>
       </div>
       <div class="footer-links">
-        <a href="dl/macaron-timetable-v1.0.2.apk" download>下载 APK</a>
+        <a href="dl/macaron-timetable-v1.0.3.apk" download>下载 APK</a>
         <a href="web/index.html">网页版</a>
         <a href="#top">回到顶部 ↑</a>
       </div>

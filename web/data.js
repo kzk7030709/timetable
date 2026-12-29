@@ -17,7 +17,7 @@ window.MACARON_COLORS = {
 };
 
 window.DEFAULT_DATA = {
-  meta: { version: 1, preset: "uestc-2026-2027-2", updatedAt: "2026-12-29" },
+  meta: { version: 2, preset: "uestc-2026-2027-2", updatedAt: "2026-12-29" },
   settings: { showInactive: true, showTeacher: false },
   calendar: {
     name: "2026-2027 学年第二学期",
@@ -42,9 +42,10 @@ window.DEFAULT_DATA = {
     { start: "10:20", end: "11:05" }, { start: "11:10", end: "11:55" },
     { start: "14:30", end: "15:15" }, { start: "15:20", end: "16:05" },
     { start: "16:20", end: "17:05" }, { start: "17:10", end: "17:55" },
-    { start: "19:30", end: "20:15" }, { start: "20:20", end: "21:05" },
-    { start: "21:10", end: "21:55" }, { start: "22:00", end: "22:45" }
+    { start: "19:00", end: "19:45" }, { start: "19:50", end: "20:35" },
+    { start: "20:40", end: "21:25" }, { start: "21:30", end: "22:15" }
   ],
+  todos: [],
   courses: [
     {
       id: "c01", name: "电路分析与电子线路A", code: "G0200950.03", teacher: "童爱军", color: "sky",

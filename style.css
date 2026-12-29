@@ -158,7 +158,7 @@ ul,ol{padding:0;list-style:none}
 @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-11px)}}
 
 /* ---------------- 通用小节 ---------------- */
-.section{padding:58px 0 8px}
+.section{padding-top:58px;padding-bottom:8px}
 .section[id], section[id]{scroll-margin-top:82px}
 .section-head{text-align:center;max-width:640px;margin:0 auto 32px}
 .kicker{
@@ -169,10 +169,10 @@ ul,ol{padding:0;list-style:none}
 .section-head p{margin-top:10px;font-size:14.5px;line-height:1.85;color:var(--muted)}
 
 /* ---------------- 功能卡片 ---------------- */
-.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .feature-card{
   background:var(--card);border:1px solid rgba(255,255,255,.92);border-radius:26px;
-  padding:24px 24px 26px;
+  padding:24px 22px 26px;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   box-shadow:0 14px 34px rgba(100,112,175,.1), inset 0 1px 0 #fff;
   transition:transform .24s ease, box-shadow .24s ease;
@@ -200,7 +200,7 @@ ul,ol{padding:0;list-style:none}
 .gallery::-webkit-scrollbar-thumb{background:rgba(150,160,210,.4);border-radius:999px}
 .gallery::-webkit-scrollbar-track{background:transparent}
 .shot{
-  flex:0 0 calc((100% - 5 * 18px) / 6);min-width:164px;scroll-snap-align:start;
+  flex:0 0 calc((100% - 4 * 18px) / 5);min-width:164px;scroll-snap-align:start;
   background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.96);border-radius:28px;
   padding:10px 10px 4px;
   box-shadow:0 16px 36px rgba(100,112,175,.13), inset 0 1px 0 #fff;
@@ -211,6 +211,7 @@ ul,ol{padding:0;list-style:none}
 .shot figcaption{padding:12px 6px 12px;text-align:center;line-height:1.5}
 .shot figcaption b{display:block;font-size:14px;font-weight:800;color:#29304f}
 .shot figcaption span{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-hint{margin-top:0;text-align:center;font-size:12px;line-height:1.7;color:var(--muted);letter-spacing:.2px}
 
 /* ---------------- 安装 ---------------- */
 .install-wrap{
@@ -297,6 +298,7 @@ footer{padding:8px 0 44px}
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 1060px){
   .hero{gap:18px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chip-a{left:-1%}
   .chip-b{right:-1%}
   .chip-c{left:0}
@@ -334,7 +336,7 @@ footer{padding:8px 0 44px}
   .chip-a{top:4%;left:0}
   .chip-b{bottom:10%;right:0}
   .chip-c{display:none}
-  .section{padding:42px 0 4px}
+  .section{padding-top:42px;padding-bottom:4px}
   .section-head{margin-bottom:24px}
   .section-head h2{font-size:26px}
   .section-head p{font-size:13.5px}
