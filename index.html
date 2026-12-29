@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4effc">
+  <title>TIMETABLE · 把大一下的课表装进马卡龙里</title>
+  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与官方作息校历，离线可用，支持课程编辑、日程视图、校历与作息自定义、JSON 导入导出。">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="TIMETABLE 首页">
+        <img src="assets/icon-192.png" alt="" class="brand-icon" width="36" height="36">
+        <span class="brand-text">TIMETABLE<small>Macaron Timetable</small></span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#preview">界面预览</a>
+        <a href="#install">安装说明</a>
+        <a class="nav-dl" href="dl/macaron-timetable-v1.0.1.apk" download>下载 APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><i class="dot"></i>电子科技大学 · 2026-2027 学年第二学期 · 大一下</div>
+        <h1>把大一下的课表，<br><span class="grad">装进一块马卡龙里。</span></h1>
+        <p class="lead">已内置你的 <strong>14 门课程</strong>、官方作息与校历：一周课表、每天日程、课程详情、校历与作息编辑，打开就能用。离线运行，数据只保存在本机。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="dl/macaron-timetable-v1.0.1.apk" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+            下载 Android 安装包
+            <span class="btn-sub">v1.0.1 · 182 KB</span>
+          </a>
+          <a class="btn ghost" href="web/index.html">在浏览器里直接打开 <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero-facts">
+          <li>离线可用</li>
+          <li>无需注册</li>
+          <li>无广告 · 不联网</li>
+          <li>可导出备份</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <span class="float-chip chip-a">🧁 14 门课已内置</span>
+        <span class="float-chip chip-b">🗓️ 第 17 周考试周</span>
+        <span class="float-chip chip-c">✨ 单双周 · 跳周自动处理</span>
+        <div class="phone">
+          <span class="notch" aria-hidden="true"></span>
+          <img src="assets/shot-timetable.png" alt="TIMETABLE 课表页：第 3 周，2027 年 3 月 15 日至 21 日，每天 12 节" width="1000" height="1904">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2>课表该有的样子，它都有</h2>
+        <p>从周一早八到周六调休，从单双周到考试周，一块屏幕看得明明白白。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#d3e4ff;--c2:#e9dcff">🗓️</div>
+          <h3>一周课表，一屏看完</h3>
+          <p>每天 12 节，左侧节次与起止时间一一对齐。支持「1-8,10-12」跳周与「2-16双」单双周，按真实周次显示；非本周课程自动淡化，第 6 周清明停课也不会误显示。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#ffe0ec;--c2:#ffe9d6">✨</div>
+          <h3>点开方块看详情</h3>
+          <p>教师、课程代码、本周是否上课，以及每个上课时段的教室、节次与周次一览无余。详情页里可以直接编辑或删除这门课，改完立刻回到课表。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#d6f5ee;--c2:#dbeeff">📋</div>
+          <h3>日程视图，按天整理</h3>
+          <p>把本周课程按天列成清单：时间、节次、教师、教室、周次一目了然；顶部左右箭头整周切换，假期与考试周自动给出提示，再也不怕记错教室。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#ffe8cc;--c2:#ffe0e9">🎨</div>
+          <h3>14 门课，一色一块</h3>
+          <p>课程页以马卡龙色卡展示全部 14 门课程与各自时段。支持添加、编辑、删除任意课程和多个上课时段，周次写法灵活，保存时自动规范化。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#e4dcff;--c2:#d4ecff">📆</div>
+          <h3>校历与作息都能改</h3>
+          <p>学期名称、开学日期、总周数、考试周、备注皆可编辑；清明、劳动节、端午等假期会以彩色标签出现在周次选择器里。12 节作息时间也能按校区或个人情况调整。</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon" style="--c1:#d6f0ff;--c2:#e4dcff">💾</div>
+          <h3>本地保存，随时备份</h3>
+          <p>所有修改即时保存在本机，关掉再开也还在。完整备份、仅课表、仅校历三种 JSON 一键导出到手机「下载」文件夹；粘贴文本或选择文件即可恢复，换机也不慌。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Preview ============ -->
+    <section id="preview" class="section preview">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">PREVIEW</span>
+          <h2>每一页都好看，也都能打</h2>
+          <p>以下截图均来自应用内真实渲染（演示日期：2027 年 3 月 18 日，第 3 周）。</p>
+        </div>
+        <div class="gallery" role="list" aria-label="应用界面截图">
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-timetable.png" alt="课表页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>课表</b><span>7 天 · 12 节 · 非本周淡化</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-detail.png" alt="课程详情弹层截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>课程详情</b><span>教室 · 节次 · 周次 · 编辑</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-agenda.png" alt="日程页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>日程</b><span>按天列出 · 整周切换</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-courses.png" alt="课程页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>课程</b><span>14 门课 · 各时段与周次</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-settings.png" alt="设置页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>设置</b><span>校历 · 作息 · 显示 · 备份</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-weeks.png" alt="周次选择器截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>周次选择器</b><span>19 周 · 假期与考试角标</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Install ============ -->
+    <section id="install" class="section container">
+      <div class="install-wrap">
+        <div class="install-copy">
+          <span class="kicker">INSTALL</span>
+          <h2>三步装到手机上</h2>
+          <ol class="steps">
+            <li>
+              <span class="num">01</span>
+              <div><h3>下载 APK 到手机</h3>
+              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 182 KB，用流量也不心疼。</p></div>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <div><h3>打开并允许安装</h3>
+              <p>在通知栏或「文件管理 → 下载」里点开安装包。首次安装若提示「未知来源」，请在系统设置中允许浏览器或文件管理安装未知应用。</p></div>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <div><h3>打开「TIMETABLE」</h3>
+              <p>桌面上会出现粉蓝渐变的马卡龙图标。无需注册、无需联网，所有功能离线可用；数据只保存在本机，卸载前记得先导出备份。</p></div>
+            </li>
+          </ol>
+          <div class="callout"><strong>所有手机都能用</strong>不想装 APK？直接打开 <a href="web/index.html">网页版</a>：iPhone、Android 手机和电脑浏览器都能访问，无需安装，也不依赖同一个 Wi-Fi。网页版同样可以查看课表、日程、编辑校历与导出数据；数据保存在当前浏览器，与手机 App 各自独立。</div>
+        </div>
+
+        <aside class="install-card">
+          <img src="assets/icon-192.png" alt="TIMETABLE 应用图标" width="96" height="96" class="app-icon">
+          <h3>TIMETABLE</h3>
+          <p class="ver">v1.0.1 · Android 7.0 及以上</p>
+          <dl class="meta">
+            <div><dt>安装包大小</dt><dd>182 KB（186,679 字节）</dd></div>
+            <div><dt>应用包名</dt><dd><code>com.kzk.macarontt</code></dd></div>
+            <div><dt>签名证书</dt><dd>自签名 · RSA 2048</dd></div>
+            <div><dt>联网权限</dt><dd>无 · 完全离线</dd></div>
+            <div><dt>敏感权限</dt><dd>仅 Android 9 及以下用于导出到「下载」</dd></div>
+          </dl>
+          <a class="btn primary block" href="dl/macaron-timetable-v1.0.1.apk" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+            下载 APK（182 KB）
+          </a>
+          <p class="sha">SHA-256 · ab1fde98dd9fcc388ce5daca62c12101dc6c764ad09447d31bf2868296bdb9e8</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section container faq-section">
+      <div class="section-head">
+        <span class="kicker">Q &amp; A</span>
+        <h2>装之前，你可能想问</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>为什么安装包这么小？真的没有联网吗？</summary>
+          <p>这是一个纯离线的 WebView 应用：界面、课程数据和图标全部打在安装包里，没有网络请求、统计或广告 SDK，也没有申请任何联网权限。课表数据保存在应用本地的 WebView 存储中，不上传到任何服务器。</p>
+        </details>
+        <details>
+          <summary>换手机或重装后，课表还在吗？</summary>
+          <p>卸载应用会同时清除本地数据。建议在「设置 → 数据管理」里点「导出完整备份」，文件会保存到手机「下载」文件夹；换机或重装后点「导入数据」，选择文件或粘贴 JSON 内容即可恢复全部课程、校历、作息和显示设置。</p>
+        </details>
+        <details>
+          <summary>怎么修改课程、校历或作息时间？</summary>
+          <p>课表页点击任意课程方块即可看详情，点「编辑」修改课程名、教师、代码、颜色、各时段的星期、节次、周次和教室；「设置 → 编辑校历」可改学期名称、开学日期、总周数、考试周、备注与节假日；「设置 → 修改时间」可调整 12 节作息。保存后立即生效并持久化。</p>
+        </details>
+        <details>
+          <summary>周次里的「2-16双」「1-8,10-12」是什么意思？</summary>
+          <p>「2-16双」表示第 2 周到第 16 周的偶数周上课；「1-8,10-12」表示第 1 至 8 周以及第 10 至 12 周上课。用逗号分隔多个区间即可，带「单」或「双」后缀表示只上单周或双周，保存时会自动规范化格式。</p>
+        </details>
+        <details>
+          <summary>非本周课程看起来灰灰的？</summary>
+          <p>这是「非本周淡化」功能，用来区分本周不上课的课程（包括单双周、跳周和未开学的情况）。如果只想看本周的课程，可以在「设置 → 显示」关闭「非本周淡化」；同一处还能打开「课程方块显示教师」。</p>
+        </details>
+        <details>
+          <summary>网页版和 App 的数据互通吗？</summary>
+          <p>不直接互通：App 使用手机 WebView 的本地存储，网页版使用浏览器的本地存储，两者各自独立。需要迁移时，用「导出完整备份」得到 JSON 文件，再到另一端的「导入数据」里粘贴或选择这个文件即可。</p>
+        </details>
+        <details>
+          <summary>课表数据准确吗？</summary>
+          <p>课表按你提供的大一下学期课表截图整理：2026-2027 学年第二学期共 19 周，教学周 1–16 周，第 17 周为考试周，第 18–19 周为创新实践与国际教育周；作息采用学校官方时间（第 1 节 08:30 起，第 12 节 22:45 结束）。如学校临时调课，直接在 App 内编辑即可。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon-192.png" alt="" width="28" height="28">
+        <span>TIMETABLE v1.0.1 · 为电子科技大学大一下学期定制</span>
+      </div>
+      <div class="footer-links">
+        <a href="dl/macaron-timetable-v1.0.1.apk" download>下载 APK</a>
+        <a href="web/index.html">网页版</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
