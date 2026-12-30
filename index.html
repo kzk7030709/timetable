@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4effc">
   <title>TIMETABLE · 把大一下的课表装进马卡龙里</title>
-  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与作息校历，离线可用；支持待办清单与每天/每周/每月/自定义重复待办、4×2 马卡龙桌面卡片（只显示最近一周待办，可上下滑动，逾期标红置顶，相册照片背景不限张数）、课程编辑、日程视图与 JSON 备份。">
+  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与作息校历，离线可用；支持待办清单与每天/每周/每月/自定义重复待办（完成满 7 天自动清理）、4×2 马卡龙桌面卡片（只显示未完成待办，最近一周可上下滑动，逾期标红置顶，相册背景与待办白蒙版分别可调）、课程编辑、日程视图与 JSON 备份。">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
         <a href="#features">功能</a>
         <a href="#preview">界面预览</a>
         <a href="#install">安装说明</a>
-        <a class="nav-dl" href="dl/macaron-timetable-v1.0.7.apk" download>下载 APK</a>
+        <a class="nav-dl" href="dl/macaron-timetable-v1.0.8.apk" download>下载 APK</a>
       </nav>
     </div>
   </header>
@@ -32,12 +32,12 @@
       <div class="hero-copy">
         <div class="eyebrow"><i class="dot"></i>电子科技大学 · 2026-2027 学年第二学期 · 大一下</div>
         <h1>把大一下的课表，<br><span class="grad">装进一块马卡龙里。</span></h1>
-        <p class="lead">已内置你的 <strong>14 门课程</strong>、作息与校历：一周课表、写进课表的待办（支持每天、每周、每月或自定义重复）、按天日程，以及只显示待办的 4×2 可滚动桌面卡片（逾期标红置顶，还能换成相册照片背景），打开就能用。离线运行，数据只保存在本机。</p>
+        <p class="lead">已内置你的 <strong>14 门课程</strong>、作息与校历：一周课表、写进课表的待办（支持每天、每周、每月或自定义重复，完成后满 7 天自动清理）、按天日程，以及只显示未完成待办的 4×2 可滚动桌面卡片（逾期标红置顶，图片与待办白蒙版可分别调节，还能换成相册照片背景），打开就能用。离线运行，数据只保存在本机。</p>
         <div class="hero-cta">
-          <a class="btn primary" href="dl/macaron-timetable-v1.0.7.apk" download>
+          <a class="btn primary" href="dl/macaron-timetable-v1.0.8.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
             下载 Android 安装包
-            <span class="btn-sub">v1.0.7 · 228 KB</span>
+            <span class="btn-sub">v1.0.8 · 232 KB</span>
           </a>
         </div>
         <ul class="hero-facts">
@@ -51,7 +51,7 @@
       <div class="hero-visual">
         <span class="float-chip chip-a">🧁 14 门课已内置</span>
         <span class="float-chip chip-b">🔁 重复待办 · 逾期标红</span>
-        <span class="float-chip chip-c">🧩 4×2 卡片 · 待办可上下滑</span>
+        <span class="float-chip chip-c">🧩 4×2 卡片 · 只显示未完成待办</span>
         <div class="phone">
           <span class="notch" aria-hidden="true"></span>
           <img src="assets/shot-timetable.png" alt="TIMETABLE 课表页：第 3 周，2027 年 3 月 15 日至 21 日，每天 12 节" width="1000" height="1904">
@@ -75,17 +75,17 @@
         <article class="feature-card">
           <div class="f-icon" style="--c1:#d6f5ee;--c2:#dff0ff">✅</div>
           <h3>待办写进课表里</h3>
-          <p>在底部正中「待办」写下要做的事，默认排在今天，也可以改到其他日期。支持每天、每周、每月或自定义间隔重复，保存前预览全部日期；编辑时整组更新，删除时可只删一次或删掉整个计划。本周待办会出现在课表顶部，点一下就能勾掉。</p>
+          <p>在底部正中「待办」写下要做的事，默认排在今天，也可以改到其他日期。支持每天、每周、每月或自定义间隔重复，保存前预览全部日期；编辑时整组更新，删除时可只删一次或删掉整个计划。本周待办会出现在课表顶部，点一下就能勾掉；完成满 7 天后自动清理，桌面卡片只显示未完成项。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#ffe0ec;--c2:#e9dcff">🧩</div>
-          <h3>4×2 桌面卡片，只显示待办</h3>
-          <p>在「设置 → 桌面卡片」请求添加 2 行 4 列的小部件。卡片不再显示课程，而是按时间顺序列出最近一周的待办，超出时可在卡片里上下滑动查看；前一天没完成的待办第二天会标红置顶。未完成项前是空心圆圈（逾期项为红色空心圆圈），点一下即完成并变为绿色 ✓，也可以直接「＋ 新建待办」；没有待办时显示「无待办事项」。</p>
+          <h3>4×2 桌面卡片，只显示未完成待办</h3>
+          <p>在「设置 → 桌面卡片」请求添加 2 行 4 列的小部件。卡片不再显示课程，只列出未完成的待办：逾期（今天之前）的标红置顶，今天起 7 天内的按时间顺序排列，超出时可在卡片里上下滑动；前一天没完成的第二天会标红显示在顶端。未完成项前是黑色空心圆圈（逾期项为红色空心圆圈），点一下即完成并从卡片消失，App 里保留绿色 ✓ 满 7 天后自动清理；也可以直接「＋ 新建待办」；没有待办时显示「无待办事项」。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#ffe0ec;--c2:#d4ecff">🖼️</div>
           <h3>相册背景，想换就换</h3>
-          <p>在「设置 → 卡片背景」从相册挑选照片作为桌面卡片背景，数量不限：点一下立即更换，不喜欢的可以删掉。白色蒙版强度可在 0%–100% 之间调节；开启「自动轮播」后，周期可在 1 分钟到 30 天之间设置。照片只在应用本地保存。</p>
+          <p>在「设置 → 卡片背景」从相册挑选照片作为桌面卡片背景，数量不限：点一下立即更换，不喜欢的可以删掉。图片白色蒙版与待办白色蒙版可分别调节，强度都是 0%–100%，互不影响；开启「自动轮播」后，周期可在 1 分钟到 30 天之间设置。照片只在应用本地保存。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#ffe0ec;--c2:#ffe9d6">✨</div>
@@ -141,8 +141,8 @@
             <figcaption><b>桌面卡片</b><span>4×2 · 只显示待办</span></figcaption>
           </figure>
           <figure class="shot" role="listitem">
-            <img src="assets/shot-widget-bg.png" alt="设置页中的卡片背景截图：相册照片网格、白色蒙版不透明度与轮播周期设置" width="1000" height="1904" loading="lazy">
-            <figcaption><b>卡片背景</b><span>不限张数 · 蒙版/轮播可调</span></figcaption>
+            <img src="assets/shot-widget-bg.png" alt="设置页中的卡片背景截图：相册照片网格、图片与待办两套白色蒙版滑块、轮播周期设置" width="1000" height="1904" loading="lazy">
+            <figcaption><b>卡片背景</b><span>双蒙版 · 轮播可调</span></figcaption>
           </figure>
           <figure class="shot" role="listitem">
             <img src="assets/shot-detail.png" alt="课程详情弹层截图" width="1000" height="1904" loading="lazy">
@@ -179,7 +179,7 @@
             <li>
               <span class="num">01</span>
               <div><h3>下载 APK 到手机</h3>
-              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 228 KB，用流量也不心疼。</p></div>
+              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 232 KB，用流量也不心疼。</p></div>
             </li>
             <li>
               <span class="num">02</span>
@@ -197,20 +197,20 @@
         <aside class="install-card">
           <img src="assets/icon-192.png" alt="TIMETABLE 应用图标" width="96" height="96" class="app-icon">
           <h3>TIMETABLE</h3>
-          <p class="ver">v1.0.7 · Android 7.0 及以上</p>
+          <p class="ver">v1.0.8 · Android 7.0 及以上</p>
           <dl class="meta">
-            <div><dt>安装包大小</dt><dd>228 KB（233,074 字节）</dd></div>
+            <div><dt>安装包大小</dt><dd>232 KB（237,427 字节）</dd></div>
             <div><dt>应用包名</dt><dd><code>com.kzk.macarontt</code></dd></div>
             <div><dt>桌面卡片</dt><dd>4×2 系统小部件 · 待办列表可滑动 · 相册背景 · Android 7.0+</dd></div>
             <div><dt>签名证书</dt><dd>自签名 · RSA 2048</dd></div>
             <div><dt>联网权限</dt><dd>无 · 完全离线</dd></div>
             <div><dt>敏感权限</dt><dd>仅 Android 9 及以下用于导出到「下载」</dd></div>
           </dl>
-          <a class="btn primary block" href="dl/macaron-timetable-v1.0.7.apk" download>
+          <a class="btn primary block" href="dl/macaron-timetable-v1.0.8.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-            下载 APK（228 KB）
+            下载 APK（232 KB）
           </a>
-          <p class="sha">SHA-256 · 83872747ca3a0861a03bef082195a20b6e7d9dcb1a5fc47078c62d017ab186fd</p>
+          <p class="sha">SHA-256 · 645ad969e1d7dc39c300fd9307524c4811f420d032805847b6819ca5b20d359c</p>
         </aside>
       </div>
     </section>
@@ -232,13 +232,13 @@
         </details>
         <details>
           <summary>待办怎么用？会出现在哪里？</summary>
-          <p>底部正中就是「待办」：输入内容，日期默认今天，也可以改到其他日期，再点「添加待办」。在弹层里打开「重复」可以选择：不重复、每天、每周（可勾选周一至周日任意几天）、每月（按开始日的几号，遇到短月自动落在月末），或自定义每 N 天 / N 周 / N 个月，并设定结束日期（重复范围最长 366 天）；保存前会预览一共生成多少次和首末日期。编辑重复待办时，整组计划一起更新；删除时可以选择只删除这一次，或删除整个计划。未完成的待办按日期分组，过期未完成的会标红、标出「已过期」并置顶；勾掉后进入「已完成」分组，可以随时恢复、编辑或删除。只要待办日期落在当前查看的那一周，未完成的待办就会出现在课表顶部的「本周待办」里，点一下即可完成或恢复。日程页只列课程，不列待办。</p>
+          <p>底部正中就是「待办」：输入内容，日期默认今天，也可以改到其他日期，再点「添加待办」。在弹层里打开「重复」可以选择：不重复、每天、每周（可勾选周一至周日任意几天）、每月（按开始日的几号，遇到短月自动落在月末），或自定义每 N 天 / N 周 / N 个月，并设定结束日期（重复范围最长 366 天）；保存前会预览一共生成多少次和首末日期。编辑重复待办时，整组计划一起更新；删除时可以选择只删除这一次，或删除整个计划。未完成的待办按日期分组，过期未完成的会标红、标出「已过期」并置顶；勾掉后进入「已完成」分组，可以随时恢复、编辑或删除。完成满 7 天后，已完成的待办会自动清理（重复待办只清理完成的那一次，并在计划里标记跳过该日期，不影响后续重复）。只要待办日期落在当前查看的那一周，未完成的待办就会出现在课表顶部的「本周待办」里，点一下即可完成或恢复。日程页只列课程，不列待办。</p>
         </details>
         <details>
           <summary>4×2 桌面卡片怎么添加？卡片上显示什么？</summary>
-          <p>在 App 里打开「设置 → 桌面卡片」，点「添加 4×2 桌面卡片」：Android 8.0 及以上会弹出系统确认框；如果系统或桌面不支持一键添加（包括 Android 7.x），请长按桌面空白处 → 小部件 / 添加小部件 → 找到 TIMETABLE，把 4×2 卡片拖到桌面。卡片按星期几换马卡龙底色，并且只显示待办、不再显示课程：按时间顺序列出最近一周（今天起 7 天）的待办；如果前一天或更早的待办还没完成，会标红并置顶在卡片最上面。未完成的待办前面显示空心圆圈（逾期项为红色空心圆圈），不带 ✓；点一下即可完成，完成后显示绿色圆底与 ✓（重复待办只完成当天那一次）。待办超过一屏时，可在卡片列表区域上下滑动查看更多；点「＋ 新建待办」可直接填写；最近一周没有待办时显示「无待办事项」。点击卡片其它区域会打开 TIMETABLE。</p>
+          <p>在 App 里打开「设置 → 桌面卡片」，点「添加 4×2 桌面卡片」：Android 8.0 及以上会弹出系统确认框；如果系统或桌面不支持一键添加（包括 Android 7.x），请长按桌面空白处 → 小部件 / 添加小部件 → 找到 TIMETABLE，把 4×2 卡片拖到桌面。卡片按星期几换马卡龙底色，并且只显示待办、不再显示课程：只列出未完成的待办，最近一周（今天起 7 天内）的按时间顺序排列；如果前一天或更早的待办还没完成，会标红并置顶在卡片最上面。未完成的待办前面显示黑色空心圆圈（逾期项为红色空心圆圈），不带 ✓；点一下即可完成并从卡片消失，App 的「已完成」里显示绿色圆底与 ✓，满 7 天后自动清理（重复待办只完成当天那一次）。待办超过一屏时，可在卡片列表区域上下滑动查看更多；点「＋ 新建待办」可直接填写；没有可显示的待办时显示「无待办事项」。点击卡片其它区域会打开 TIMETABLE。</p>
           <p>卡片背景在「设置 → 卡片背景」里更换：点「从相册添加」可以一次多选或分几次添加，照片数量不限；点任意一张设为当前背景，点右上角 × 可删除，也可以随时切回马卡龙原色。照片会被压缩后保存在应用私有目录，因此不会上传，也不需要相册权限；删除应用内照片或卸载 App 时一并清除。</p>
-          <p>添加照片后可以用滑块调节白色蒙版的不透明度（0% 为原图，100% 为纯白），让文字清晰的同时尽量保留照片色彩。开启「自动轮播」后，卡片会在这些照片中按设置的周期切换（可设 1 分钟到 30 天）；关闭后固定显示选中的那张。</p>
+          <p>添加照片后可以分别调节两套白色蒙版：图片白色蒙版（0% 为原图，100% 为纯白）让文字清晰的同时尽量保留照片色彩；待办白色蒙版（0% 透明，100% 纯白，默认 50%）单独控制每条待办底下的白色蒙版，两套互不影响。开启「自动轮播」后，卡片会在这些照片中按设置的周期切换（可设 1 分钟到 30 天）；关闭后固定显示选中的那张。</p>
           <p>卡片由系统按桌面组件周期刷新，跨天、重复计划生成与背景轮换可能有一小段延迟，具体受系统省电与后台调度影响；打开 App、新增、修改、删除或完成待办后会立即同步。</p>
         </details>
         <details>
@@ -265,10 +265,10 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/icon-192.png" alt="" width="28" height="28">
-        <span>TIMETABLE v1.0.7 · 为电子科技大学大一下学期定制</span>
+        <span>TIMETABLE v1.0.8 · 为电子科技大学大一下学期定制</span>
       </div>
       <div class="footer-links">
-        <a href="dl/macaron-timetable-v1.0.7.apk" download>下载 APK</a>
+        <a href="dl/macaron-timetable-v1.0.8.apk" download>下载 APK</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
