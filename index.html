@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4effc">
+  <meta name="theme-color" content="#4a50c4">
   <title>TIMETABLE · 把大一下的课表装进马卡龙里</title>
-  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：内置 14 门课程与作息校历，离线可用；支持待办清单与每天/每周/每月/自定义重复待办（完成满 7 天自动清理）、4×2 桌面卡片（只显示未完成待办，最近一周可上下滑动，逾期标红置顶，点一下先打勾划线淡出，轻点卡片任意处新建待办，右上角按钮随机换背景照片，仅显示相册照片背景，图片与待办白蒙版分别可调）、课程编辑、日程视图与 JSON 备份。"">
+  <meta name="description" content="TIMETABLE（马卡龙课表）：电子科技大学 2026-2027 学年第二学期（大一下）专属课表 App：全新 Material 3 界面与深色主题，内置 14 门课程与作息校历，离线可用；支持待办清单与每天/每周/每月/自定义重复待办（完成满 7 天自动清理）、4×2 桌面卡片（只显示未完成待办，最近一周可上下滑动，逾期标红置顶，点一下先打勾划线淡出，轻点卡片任意处新建待办，右上角按钮随机换背景照片，仅显示相册照片背景，图片与待办白蒙版分别可调）、课程编辑、日程视图与 JSON 备份。"">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
         <a href="#features">功能</a>
         <a href="#preview">界面预览</a>
         <a href="#install">安装说明</a>
-        <a class="nav-dl" href="dl/macaron-timetable-v1.0.12.apk" download>下载 APK</a>
+        <a class="nav-dl" href="dl/macaron-timetable-v2.0.0.apk" download>下载 APK</a>
       </nav>
     </div>
   </header>
@@ -32,12 +32,12 @@
       <div class="hero-copy">
         <div class="eyebrow"><i class="dot"></i>电子科技大学 · 2026-2027 学年第二学期 · 大一下</div>
         <h1>把大一下的课表，<br><span class="grad">装进一块马卡龙里。</span></h1>
-        <p class="lead">已内置你的 <strong>14 门课程</strong>、作息与校历：一周课表、写进课表的待办（支持每天、每周、每月或自定义重复，完成后满 7 天自动清理）、按天日程，以及只显示未完成待办的 4×2 可滚动桌面卡片（逾期标红置顶，点一下先打勾划线再淡出，轻点卡片任意处新建待办，右上角按钮随手换一张相册背景；图片与待办白蒙版可分别调节），打开就能用。离线运行，数据只保存在本机。</p>
+        <p class="lead">全新 <strong>Material 3 界面</strong>，支持跟随系统 / 浅色 / 深色的<strong>深色主题</strong>。已内置你的 <strong>14 门课程</strong>、作息与校历：一周课表、写进课表的待办（支持每天、每周、每月或自定义重复，完成后满 7 天自动清理）、按天日程，以及只显示未完成待办的 4×2 可滚动桌面卡片（逾期标红置顶，点一下先打勾划线再淡出，轻点卡片任意处新建待办，右上角按钮随手换一张相册背景；图片与待办白蒙版可分别调节），打开就能用。离线运行，数据只保存在本机。</p>
         <div class="hero-cta">
-          <a class="btn primary" href="dl/macaron-timetable-v1.0.12.apk" download>
+          <a class="btn primary" href="dl/macaron-timetable-v2.0.0.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
             下载 Android 安装包
-            <span class="btn-sub">v1.0.12 · 236 KB</span>
+            <span class="btn-sub">v2.0.0 · 328 KB</span>
           </a>
         </div>
         <ul class="hero-facts">
@@ -50,7 +50,7 @@
 
       <div class="hero-visual">
         <span class="float-chip chip-a">🧁 14 门课已内置</span>
-        <span class="float-chip chip-b">🔁 重复待办 · 逾期标红</span>
+        <span class="float-chip chip-b">🌙 深色主题 · 跟随系统</span>
         <span class="float-chip chip-c">🧩 4×2 卡片 · 只显示未完成待办</span>
         <div class="phone">
           <span class="notch" aria-hidden="true"></span>
@@ -68,9 +68,14 @@
       </div>
       <div class="feature-grid">
         <article class="feature-card">
+          <div class="f-icon" style="--c1:#dcdfff;--c2:#d4e6ff">🌙</div>
+          <h3>全新 Material 3 外观，深色也温柔</h3>
+          <p>v2.0.0 全面重做界面：靛蓝主色、胶囊形底部导航与 44px 大触控按钮；课程方块统一改用深墨字色，浅色与深色下都保持高对比；每页标题与其他页面统一滚动。在「设置 → 显示 → 外观」可选跟随系统、浅色或深色，深色模式覆盖弹层、输入框与下拉框。</p>
+        </article>
+        <article class="feature-card">
           <div class="f-icon" style="--c1:#d3e4ff;--c2:#e9dcff">🗓️</div>
           <h3>一周课表，一屏看完</h3>
-          <p>每天 12 节，左侧节次与起止时间一一对齐。支持「1-8,10-12」跳周与「2-16双」单双周，按真实周次显示；非本周课程自动淡化，第 6 周清明停课也不会误显示。</p>
+          <p>每天 12 节，左侧节次与起止时间一一对齐。支持「1-8,10-12」跳周与「2-16双」单双周，按真实周次显示；非本周课程自动淡化，第 6 周清明停课也不会误显示。课表头部的左右箭头可直接切到上一周 / 下一周，第 1 周与第 19 周边界自动置灰。</p>
         </article>
         <article class="feature-card">
           <div class="f-icon" style="--c1:#d6f5ee;--c2:#dff0ff">✅</div>
@@ -121,12 +126,16 @@
         <div class="section-head">
           <span class="kicker">PREVIEW</span>
           <h2>每一页都好看，也都能打</h2>
-          <p>以下截图均来自应用内真实渲染（演示日期：2027 年 3 月 18 日，第 3 周；待办与卡片背景为演示数据，桌面卡片为设置页预览）。</p>
+          <p>以下截图均来自应用内真实渲染（演示日期：2027 年 3 月 18 日，第 3 周；待办与卡片背景为演示数据，桌面卡片为设置页预览；第 2 张为深色主题）。</p>
         </div>
         <div class="gallery" role="list" aria-label="应用界面截图">
           <figure class="shot" role="listitem">
             <img src="assets/shot-timetable.png" alt="课表页截图" width="1000" height="1904" loading="lazy">
             <figcaption><b>课表</b><span>7 天 · 12 节 · 非本周淡化</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/shot-dark.png" alt="深色主题课表页截图" width="1000" height="1904" loading="lazy">
+            <figcaption><b>深色主题</b><span>一键切换 · 跟随系统</span></figcaption>
           </figure>
           <figure class="shot" role="listitem">
             <img src="assets/shot-timetable-todos.png" alt="课表顶部的本周待办条截图" width="1000" height="1904" loading="lazy">
@@ -165,7 +174,7 @@
             <figcaption><b>周次选择器</b><span>19 周 · 假期与考试角标</span></figcaption>
           </figure>
         </div>
-        <p class="gallery-hint">共 10 张 · 左右滑动或拖动滚动条查看全部</p>
+        <p class="gallery-hint">共 11 张 · 左右滑动或拖动滚动条查看全部</p>
       </div>
     </section>
 
@@ -179,7 +188,7 @@
             <li>
               <span class="num">01</span>
               <div><h3>下载 APK 到手机</h3>
-              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 232 KB，用流量也不心疼。</p></div>
+              <p>用任意一台手机打开本页，点「下载 Android 安装包」即可，不用和电脑连同一个 Wi-Fi。安装包只有 328 KB，用流量也不心疼。</p></div>
             </li>
             <li>
               <span class="num">02</span>
@@ -189,7 +198,7 @@
             <li>
               <span class="num">03</span>
               <div><h3>打开「TIMETABLE」</h3>
-              <p>桌面上会出现粉蓝渐变的马卡龙图标。无需注册、无需联网，所有功能离线可用；数据只保存在本机，卸载前记得先导出备份。</p></div>
+              <p>桌面上会出现靛蓝圆角底、白色课表面板与马卡龙色块的图标。无需注册、无需联网，所有功能离线可用；数据只保存在本机，卸载前记得先导出备份。</p></div>
             </li>
           </ol>
         </div>
@@ -197,20 +206,20 @@
         <aside class="install-card">
           <img src="assets/icon-192.png" alt="TIMETABLE 应用图标" width="96" height="96" class="app-icon">
           <h3>TIMETABLE</h3>
-          <p class="ver">v1.0.12 · Android 7.0 及以上</p>
+          <p class="ver">v2.0.0 · Android 7.0 及以上</p>
           <dl class="meta">
-            <div><dt>安装包大小</dt><dd>236 KB（241,454 字节）</dd></div>
+            <div><dt>安装包大小</dt><dd>328 KB（336,204 字节）</dd></div>
             <div><dt>应用包名</dt><dd><code>com.kzk.macarontt</code></dd></div>
             <div><dt>桌面卡片</dt><dd>4×2 系统小部件 · 待办列表可滑动 · 相册背景 · Android 7.0+</dd></div>
             <div><dt>签名证书</dt><dd>自签名 · RSA 2048</dd></div>
             <div><dt>联网权限</dt><dd>无 · 完全离线</dd></div>
             <div><dt>敏感权限</dt><dd>仅 Android 9 及以下用于导出到「下载」</dd></div>
           </dl>
-          <a class="btn primary block" href="dl/macaron-timetable-v1.0.12.apk" download>
+          <a class="btn primary block" href="dl/macaron-timetable-v2.0.0.apk" download>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-            下载 APK（236 KB）
+            下载 APK（328 KB）
           </a>
-          <p class="sha">SHA-256 · 0d3e67a746647c7b631de579910a339974b23180d8e61de87e36b3b9c2a9dd00</p>
+          <p class="sha">SHA-256 · 7e29887d6f61de80fca5f9ffac78b944b045ba1bd462eb87272a78f7042ab46b</p>
         </aside>
       </div>
     </section>
@@ -229,6 +238,10 @@
         <details>
           <summary>换手机或重装后，课表还在吗？</summary>
           <p>卸载应用会同时清除本地数据。建议在「设置 → 数据管理」里点「导出完整备份」，文件会保存到手机「下载」文件夹；换机或重装后点「导入数据」，选择文件或粘贴 JSON 内容即可恢复全部课程、待办、重复计划、校历、作息和显示设置。</p>
+        </details>
+        <details>
+          <summary>v2.0.0 的界面变了什么？能切换深色模式吗？</summary>
+          <p>v2.0.0 用 Material 3 风格重做了所有页面：靛蓝主色（#4A50C4），底部导航改为胶囊形选中态，弹层、输入框与按钮统一圆角与触控区（图标按钮 44px、关闭按钮 44px）；课程方块统一使用深墨色文字，在浅色与深色主题下都保持清晰对比；页面标题与内容一起滚动，长列表不再被压扁。打开「设置 → 显示 → 外观」可选择「跟随系统 / 浅色 / 深色」，默认跟随系统；深色模式同样作用于课表、日程、待办、课程、设置、弹层与输入框。桌面卡片保持原有的照片背景与中性底色，不受深色主题影响。升级不会清除原有课表、待办、校历与备份，v1 导出的 JSON 备份可继续导入。</p>
         </details>
         <details>
           <summary>待办怎么用？会出现在哪里？</summary>
@@ -251,7 +264,7 @@
         </details>
         <details>
           <summary>非本周课程看起来灰灰的？</summary>
-          <p>这是「非本周淡化」功能，用来区分本周不上课的课程（包括单双周、跳周和未开学的情况）。如果只想看本周的课程，可以在「设置 → 显示」关闭「非本周淡化」；同一处还能打开「课程方块显示教师」。</p>
+          <p>这是「非本周淡化」功能，用来区分本周不上课的课程（包括单双周、跳周和未开学的情况）。如果只想看本周的课程，可以在「设置 → 显示」关闭「非本周淡化」；同一处还能打开「课程方块显示教师」。想快速跳到其他周，直接点课表头部的一对左右箭头即可：上一周 / 下一周在两边边界会置灰，也可以点标题旁的「本周」一键回来。</p>
         </details>
         <details>
           <summary>课表数据准确吗？</summary>
@@ -265,10 +278,10 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/icon-192.png" alt="" width="28" height="28">
-        <span>TIMETABLE v1.0.12 · 为电子科技大学大一下学期定制</span>
+        <span>TIMETABLE v2.0.0 · 为电子科技大学大一下学期定制</span>
       </div>
       <div class="footer-links">
-        <a href="dl/macaron-timetable-v1.0.12.apk" download>下载 APK</a>
+        <a href="dl/macaron-timetable-v2.0.0.apk" download>下载 APK</a>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
