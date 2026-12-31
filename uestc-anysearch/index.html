@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="AnySearch 检索汇编：电子科技大学最新校园动态、科研进展与教学招生通知，共 14 条精选，检索时间 2027-01-01。">
+<title>电子科技大学 · 最新动态精选 | AnySearch 检索汇编</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236b4db3'/%3E%3Cpath fill='%23fff7e8' d='M32 50c-.5-6-.2-10.5.8-14-7-1.8-15-6.8-19-14.8 6 .8 11 1.3 15.5 2.3-.5-3.2-.3-6.2.5-9.5 1.5 2.8 2.5 5.2 3.2 8 1-2.8 2.3-5.2 4-8 .8 3.3 1 6.3.5 9.5 4.5-1 9.5-1.5 15.5-2.3-4 8-12 13-19 14.8 1 3.5 1.3 8 .8 14h-2.8Z'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('uestc-theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light;
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --surface-2: #fffaf4;
+  --surface-3: #f7f0fb;
+  --ink: #2f2a3a;
+  --ink-2: #574f66;
+  --muted: #6a6179;
+  --line: #e9dfee;
+  --line-strong: #d7c8e3;
+  --lav-ink: #5b3fa6;
+  --lav-soft: #efe7ff;
+  --mint-ink: #1f6b58;
+  --mint-soft: #e2f5ef;
+  --peach-ink: #8f4a1d;
+  --peach-soft: #ffe9db;
+  --sky-ink: #285f98;
+  --sky-soft: #e3f0fd;
+  --pink-ink: #8a3a5d;
+  --pink-soft: #fde6ef;
+  --yellow-ink: #6f5510;
+  --yellow-soft: #fff3cf;
+  --brand-bg: #6b4db3;
+  --brand-fg: #fff7e8;
+  --focus: #6b46c1;
+  --dot: rgba(91, 63, 166, .085);
+  --header-bg: rgba(251, 247, 242, .82);
+  --shadow: 0 10px 30px -12px rgba(91, 63, 166, .16), 0 2px 6px rgba(47, 42, 58, .04);
+  --shadow-lift: 0 22px 42px -16px rgba(91, 63, 166, .28), 0 6px 14px rgba(47, 42, 58, .06);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17141f;
+  --surface: #221d2e;
+  --surface-2: #2a2438;
+  --surface-3: #312a42;
+  --ink: #f5f0fb;
+  --ink-2: #d6cce5;
+  --muted: #b7acc9;
+  --line: #3a324b;
+  --line-strong: #52466a;
+  --lav-ink: #d3c2ff;
+  --lav-soft: #342a52;
+  --mint-ink: #a6ebd8;
+  --mint-soft: #1c3b34;
+  --peach-ink: #ffc9a3;
+  --peach-soft: #402a1c;
+  --sky-ink: #b3d7ff;
+  --sky-soft: #1c314a;
+  --pink-ink: #ffc0d9;
+  --pink-soft: #3f2433;
+  --yellow-ink: #f3dc99;
+  --yellow-soft: #3a3019;
+  --brand-bg: #d3c2ff;
+  --brand-fg: #2a1d45;
+  --focus: #e0d2ff;
+  --dot: rgba(211, 194, 255, .085);
+  --header-bg: rgba(23, 20, 31, .84);
+  --shadow: 0 14px 32px -14px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .25);
+  --shadow-lift: 0 24px 46px -16px rgba(0, 0, 0, .68), 0 6px 14px rgba(0, 0, 0, .3);
+}
+.tone-lav   { --tone-ink: var(--lav-ink);    --tone-soft: var(--lav-soft);    --tone-solid: #8a70d6; }
+.tone-mint  { --tone-ink: var(--mint-ink);   --tone-soft: var(--mint-soft);   --tone-solid: #3fa58c; }
+.tone-peach { --tone-ink: var(--peach-ink);  --tone-soft: var(--peach-soft);  --tone-solid: #d4844b; }
+.tone-sky   { --tone-ink: var(--sky-ink);    --tone-soft: var(--sky-soft);    --tone-solid: #5b97d6; }
+.tone-pink  { --tone-ink: var(--pink-ink);   --tone-soft: var(--pink-soft);   --tone-solid: #cf769d; }
+.tone-yellow{ --tone-ink: var(--yellow-ink); --tone-soft: var(--yellow-soft); --tone-solid: #c7a23a; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { max-width: 100%; }
+a { color: var(--lav-ink); }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--lav-soft); color: var(--ink); }
+.container { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.icon { width: 1.1em; height: 1.1em; flex: none; display: inline-block; vertical-align: middle; }
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: inline-block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -120px; left: 1rem;
+  z-index: 1000;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.skip-link:focus { top: .75rem; }
+main { scroll-margin-top: 5rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+}
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .site-header { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding-block: .7rem;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .7rem;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 14px;
+}
+.brand-mark {
+  flex: none;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--brand-bg);
+  color: var(--brand-fg);
+  box-shadow: 0 6px 14px -6px rgba(91, 63, 166, .5);
+}
+.brand-mark svg { width: 24px; height: 24px; }
+.brand-text { display: flex; flex-direction: column; gap: .1rem; line-height: 1.15; min-width: 0; }
+.brand-name { font-size: 1.02rem; font-weight: 850; letter-spacing: .03em; }
+.brand-sub { font-size: .66rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; white-space: nowrap; }
+.theme-toggle {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .82rem; font-weight: 700; line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.theme-toggle:hover { background: var(--surface-3); color: var(--ink); border-color: var(--line-strong); }
+.theme-toggle .icon { width: 1rem; height: 1rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.4rem, 5.5vw, 4.75rem) clamp(1.4rem, 2.5vw, 2.25rem);
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(42rem 28rem at 84% 18%, var(--lav-soft) 0%, transparent 62%),
+    radial-gradient(34rem 24rem at 4% 8%, var(--peach-soft) 0%, transparent 60%),
+    radial-gradient(30rem 22rem at 62% 100%, var(--mint-soft) 0%, transparent 62%);
+  opacity: .82;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .hero::before { opacity: .6; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin: 0 0 1.05rem;
+  padding: .42rem .88rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--lav-ink);
+  font-size: .78rem; font-weight: 800; letter-spacing: .1em; line-height: 1.4;
+  box-shadow: var(--shadow);
+}
+.eyebrow .icon { width: .95rem; height: .95rem; color: var(--peach-ink); }
+h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.25rem, 1.4rem + 4.6vw, 4rem);
+  font-weight: 850;
+  line-height: 1.16;
+  letter-spacing: -.01em;
+}
+.h1-mark { display: inline-block; position: relative; z-index: 0; white-space: nowrap; }
+.h1-mark::before {
+  content: "";
+  position: absolute; z-index: -1;
+  left: -.08em; right: -.08em; bottom: .06em;
+  height: .36em;
+  border-radius: .3em;
+  background: linear-gradient(90deg, var(--lav-soft), var(--pink-soft));
+}
+.lede {
+  max-width: 48ch;
+  margin: 1.25rem 0 1.5rem;
+  color: var(--ink-2);
+  font-size: clamp(.98rem, .93rem + .3vw, 1.08rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; }
+.meta-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .42rem .78rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .79rem; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.meta-chip strong { color: var(--ink); font-weight: 800; }
+.meta-label { color: var(--muted); }
+.hero-art { position: relative; width: 100%; max-width: 360px; height: 320px; justify-self: end; }
+.art-blob {
+  position: absolute; inset: 12% 4% 6% 4%;
+  border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%;
+  background: linear-gradient(135deg, var(--lav-soft), var(--pink-soft) 52%, var(--mint-soft));
+  box-shadow: 0 24px 50px -24px rgba(91, 63, 166, .42);
+}
+.art-blob::after {
+  content: "";
+  position: absolute; inset: 14px;
+  border-radius: inherit;
+  border: 2px dashed rgba(255, 255, 255, .55);
+}
+:root[data-theme="dark"] .art-blob::after { border-color: rgba(255, 255, 255, .12); }
+.art-ring {
+  position: absolute; top: 2px; right: -4px;
+  width: 104px; height: 104px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 50%;
+}
+.art-leaf { position: absolute; filter: drop-shadow(0 10px 12px rgba(91, 63, 166, .18)); }
+.leaf-a { width: 150px; height: 150px; left: 26%; top: 12%; transform: rotate(-10deg); }
+.leaf-b { width: 102px; height: 102px; right: 11%; top: 38%; transform: rotate(24deg); }
+.leaf-c { width: 84px; height: 84px; left: 11%; bottom: 7%; transform: rotate(-34deg); }
+.art-sticker {
+  position: absolute;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .78rem; font-weight: 650; line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+}
+.sticker-top { top: 6%; right: 0; transform: rotate(3deg); }
+.sticker-bottom { bottom: 4%; left: 4%; transform: rotate(-2deg); }
+.sticker-dot {
+  width: 8px; height: 8px; flex: none;
+  border-radius: 50%;
+  background: #4fb397;
+  box-shadow: 0 0 0 3px rgba(79, 179, 151, .22);
+}
+
+/* ---------- Notice ---------- */
+.notice {
+  display: flex; align-items: flex-start; gap: .7rem;
+  padding: .9rem 1.1rem;
+  margin-bottom: .6rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .85rem; line-height: 1.75;
+}
+.notice p { margin: 0; }
+.notice strong { color: var(--ink); }
+.notice-icon {
+  flex: none;
+  width: 1.75rem; height: 1.75rem;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--lav-soft);
+  color: var(--lav-ink);
+}
+.notice-icon .icon { width: 1rem; height: 1rem; }
+
+/* ---------- Controls ---------- */
+.controls { margin-block: 1.25rem 1rem; }
+.search-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .85rem; }
+.search-field {
+  position: relative;
+  display: flex; align-items: center; gap: .55rem;
+  flex: 1 1 300px; max-width: 500px;
+  min-height: 50px;
+  padding-left: .95rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color .2s ease;
+}
+.search-field:focus-within {
+  border-color: var(--lav-ink);
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.search-icon { width: 1.1rem; height: 1.1rem; color: var(--muted); }
+.search-input {
+  flex: 1 1 auto; min-width: 0;
+  height: 46px;
+  padding: 0 .25rem 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: .95rem;
+  -webkit-appearance: none; appearance: none;
+}
+.search-input:focus-visible { outline: none; }
+.search-input::placeholder { color: var(--muted); opacity: 1; }
+.search-input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+.clear-btn {
+  flex: none;
+  width: 44px; height: 44px;
+  margin-right: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.clear-btn:hover { background: var(--surface-3); color: var(--ink); }
+.clear-btn .icon { width: 1rem; height: 1rem; }
+.result-summary {
+  margin: 0 0 0 auto;
+  color: var(--ink-2);
+  font-size: .86rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tab {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .88rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .12s ease;
+}
+.tab:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
+.tab:active { transform: translateY(1px); }
+.tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tab-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.55em;
+  padding: .1em .38em;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: .76em; font-weight: 800; line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.tab[aria-pressed="true"] .tab-count {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  opacity: .9;
+}
+
+/* ---------- Grid & cards ---------- */
+.grid-section { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  align-items: stretch;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex; flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.15rem, 1rem + .8vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(165deg, var(--surface) 52%, var(--surface-2) 100%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card::before {
+  content: "";
+  position: absolute; z-index: -1;
+  top: -70px; right: -60px;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--tone-soft), transparent 70%);
+  opacity: .95;
+  pointer-events: none;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--tone-ink) 32%, var(--line));
+}
+.card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .75rem; }
+.pill {
+  display: inline-flex; align-items: center; gap: .32rem;
+  padding: .38rem .68rem;
+  border-radius: 999px;
+  font-size: .74rem; font-weight: 700; line-height: 1.2; letter-spacing: .03em;
+  white-space: nowrap;
+}
+.pill .icon { width: .95em; height: .95em; }
+.pill-cat { background: var(--tone-soft); color: var(--tone-ink); }
+.pill-official { background: var(--mint-soft); color: var(--mint-ink); }
+.pill-third { background: var(--yellow-soft); color: var(--yellow-ink); }
+.card-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.06rem, 1rem + .32vw, 1.24rem);
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.card-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.card:hover .card-title a {
+  text-decoration: underline;
+  text-decoration-color: var(--tone-ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+.card-subtitle {
+  margin: .35rem 0 0;
+  color: var(--tone-ink);
+  font-size: .9rem; font-weight: 600; line-height: 1.65;
+}
+.card-summary {
+  margin: .6rem 0 .9rem;
+  color: var(--ink-2);
+  font-size: .93rem; line-height: 1.78;
+  text-wrap: pretty;
+}
+.metrics {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .8rem;
+  margin: 0 0 .9rem;
+  padding: .7rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.metric { display: flex; flex-direction: column-reverse; gap: .12rem; min-width: 0; }
+.metric dd {
+  margin: 0;
+  color: var(--tone-ink);
+  font-size: clamp(1.2rem, 1.1rem + .35vw, 1.4rem);
+  font-weight: 800; line-height: 1.2;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.metric dt { color: var(--muted); font-size: .72rem; line-height: 1.4; letter-spacing: .04em; }
+.facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem .75rem;
+  margin: 0 0 .9rem;
+  padding: .7rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-2);
+  list-style: none;
+}
+.facts li { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.facts span { color: var(--muted); font-size: .7rem; line-height: 1.4; letter-spacing: .05em; }
+.facts strong { color: var(--ink); font-size: .85rem; font-weight: 700; line-height: 1.45; }
+.majors-label { margin: 0 0 .45rem; color: var(--muted); font-size: .76rem; font-weight: 700; line-height: 1.5; letter-spacing: .04em; }
+.majors { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+.majors li {
+  padding: .38rem .68rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: .82rem; font-weight: 650; line-height: 1.3;
+}
+.caveat {
+  display: flex; align-items: flex-start; gap: .4rem;
+  margin: 0 0 .9rem;
+  color: var(--muted);
+  font-size: .78rem; line-height: 1.65;
+}
+.caveat .icon { width: .95rem; height: .95rem; margin-top: .25rem; }
+.card-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+.source {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: .8rem; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.src-dot { flex: none; width: .45rem; height: .45rem; border-radius: 50%; background: var(--tone-ink); }
+.card-foot time { color: var(--muted); font-size: .78rem; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.read-link {
+  display: inline-flex; align-items: center; gap: .28rem;
+  min-height: 44px;
+  margin-left: auto;
+  padding: .25rem .2rem .25rem .5rem;
+  border-radius: 10px;
+  color: var(--tone-ink);
+  font-size: .85rem; font-weight: 750; line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.read-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.read-link .icon { width: 1rem; height: 1rem; transition: transform .2s ease; }
+.read-link:hover .icon { transform: translate(2px, -2px); }
+
+/* ---------- Empty / misc ---------- */
+.empty {
+  padding: clamp(2rem, 6vw, 4rem) 1.25rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: center;
+}
+.empty-art { width: 160px; max-width: 55%; height: auto; margin-bottom: .5rem; }
+.empty-title { margin: 0 0 .4rem; color: var(--ink); font-size: 1.2rem; font-weight: 800; line-height: 1.5; }
+.empty-text { max-width: 32ch; margin: 0 auto 1.25rem; color: var(--ink-2); font-size: .92rem; line-height: 1.7; }
+.reset-btn {
+  min-height: 44px;
+  padding: .6rem 1.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: .9rem; font-weight: 700; line-height: 1.3;
+  cursor: pointer;
+  transition: transform .15s ease, opacity .2s ease;
+}
+.reset-btn:hover { opacity: .9; }
+.reset-btn:active { transform: translateY(1px); }
+.noscript { padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink-2); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-block: 2rem 2.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.5rem; }
+.footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0 0 .3rem; color: var(--ink); font-size: 1rem; font-weight: 850; letter-spacing: .03em; line-height: 1.5; }
+.footer-brand span { color: var(--muted); font-size: .64rem; font-weight: 700; letter-spacing: .12em; }
+.footer-note { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-left: auto; }
+.footer-links a {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  padding-inline: .35rem;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: .84rem; font-weight: 700; line-height: 1.4;
+  text-decoration: none;
+}
+.footer-links a:hover { color: var(--lav-ink); text-decoration: underline; text-underline-offset: .2em; }
+.footer-disclaimer {
+  flex-basis: 100%;
+  margin: .25rem 0 0;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: .78rem; line-height: 1.7;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { display: none; }
+}
+@media (max-width: 640px) {
+  .container { width: calc(100% - 1.75rem); }
+  .header-inner { padding-block: .55rem; gap: .5rem; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand-name { font-size: .96rem; }
+  .brand-sub { font-size: .6rem; letter-spacing: .05em; }
+  .theme-toggle { width: 44px; padding: 0; }
+  .theme-toggle span { display: none; }
+  .hero { padding-top: 2rem; }
+  .search-field { max-width: none; flex-basis: 100%; }
+  .result-summary { margin-left: 0; width: 100%; }
+  .notice { padding: .85rem .9rem; font-size: .82rem; }
+  .card { padding: 1.1rem; border-radius: 20px; }
+  .meta-chip { padding: .4rem .65rem; font-size: .75rem; }
+  .footer-links { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { justify-content: center; }
+}
+@media (max-width: 360px) {
+  .container { width: calc(100% - 1.5rem); }
+  .brand-sub { letter-spacing: .02em; }
+}
+
+/* ---------- Accessibility preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover { transform: none; }
+  .tab:active, .reset-btn:active { transform: none; }
+  .read-link:hover .icon { transform: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --line: #b9a6cf; --line-strong: #8f78ab; }
+  :root[data-theme="dark"] { --line: #8d7fa6; --line-strong: #b3a4cf; }
+  .card { border-width: 2px; }
+  .card-title a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .tab { border-width: 2px; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header, .skip-link, .controls, .hero-art, .footer-links { display: none !important; }
+  body { background: #ffffff; color: #000000; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-sparkle" viewBox="0 0 16 16"><path d="M8 1.3c.42 3.35 2.25 5.18 5.6 5.6-3.35.42-5.18 2.25-5.6 5.6-.42-3.35-2.25-5.18-5.6-5.6 3.35-.42 5.18-2.25 5.6-5.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.3 10.3 13.8 13.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.4 8.4l3 3 6.2-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7.2v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.6 11.4l6.8-6.8M6.2 4.6h5.2v5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.3 9.7A5.7 5.7 0 0 1 6.3 2.7 5.9 5.9 0 1 0 13.3 9.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="成电势报，回到页面顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21c-.2-2.5-.1-4.4.4-6-3-1-6.4-3.1-8-6.5 2.6.3 4.7.6 6.6 1-.2-1.4-.1-2.7.2-4.1.6 1.2 1 2.2 1.3 3.5.4-1.3.9-2.3 1.6-3.5.3 1.4.3 2.7.1 4.1 1.9-.4 4-.7 6.6-1-1.6 3.4-5 5.5-8 6.5.5 1.6.6 3.5.4 6h-1.2Z"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">成电势报</span>
+        <span class="brand-sub">UESTC · ANYSEARCH 精选</span>
+      </span>
+    </a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换到深色模式">
+      <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+      <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      <span id="themeToggleText">深色模式</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg>AnySearch · 校园资讯精选</p>
+        <h1 id="page-title">电子科技大学<br><span class="h1-mark">最新动态精选</span></h1>
+        <p class="lede">从 AnySearch 检索结果中精选 14 条近期信息，涵盖校园要闻、科研进展与教学招生通知，一页轻松浏览。</p>
+        <div class="hero-meta" role="list" aria-label="检索概况">
+          <span class="meta-chip" role="listitem"><span class="meta-label">检索时间</span><time datetime="2027-01-01T03:06:00+08:00">2027-01-01 03:06</time></span>
+          <span class="meta-chip" role="listitem"><strong>42</strong> 条原始结果</span>
+          <span class="meta-chip" role="listitem"><strong>14</strong> 条精选</span>
+          <span class="meta-chip" role="listitem"><strong>6</strong> 次 API 查询</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ring"></div>
+        <div class="art-blob"></div>
+        <svg class="art-leaf leaf-a" viewBox="0 0 120 120">
+          <path d="M62 114 C61 100 61 86 62 72" fill="none" stroke="#b78a2f" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62 72 C46 64 26 54 18 34 C34 36 46 34 54 26 C58 32 60 36 62 42 C64 36 66 32 70 26 C78 34 90 36 106 34 C98 54 78 64 62 72 Z" fill="#f6d36b"/>
+          <g fill="none" stroke="#c79a37" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+            <path d="M61 66 C52 56 40 46 28 40"/><path d="M61 66 C55 52 51 40 51 32"/><path d="M62 66 C63 52 66 40 69 32"/><path d="M63 66 C74 56 86 46 97 40"/>
+          </g>
+        </svg>
+        <svg class="art-leaf leaf-b" viewBox="0 0 120 120">
+          <path d="M62 114 C61 100 61 86 62 72" fill="none" stroke="#b5785e" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62 72 C46 64 26 54 18 34 C34 36 46 34 54 26 C58 32 60 36 62 42 C64 36 66 32 70 26 C78 34 90 36 106 34 C98 54 78 64 62 72 Z" fill="#f7b69e"/>
+          <g fill="none" stroke="#c98a6f" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+            <path d="M61 66 C52 56 40 46 28 40"/><path d="M61 66 C55 52 51 40 51 32"/><path d="M62 66 C63 52 66 40 69 32"/><path d="M63 66 C74 56 86 46 97 40"/>
+          </g>
+        </svg>
+        <svg class="art-leaf leaf-c" viewBox="0 0 120 120">
+          <path d="M62 114 C61 100 61 86 62 72" fill="none" stroke="#5f9f8e" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62 72 C46 64 26 54 18 34 C34 36 46 34 54 26 C58 32 60 36 62 42 C64 36 66 32 70 26 C78 34 90 36 106 34 C98 54 78 64 62 72 Z" fill="#9fd9c6"/>
+          <g fill="none" stroke="#74b3a1" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+            <path d="M61 66 C52 56 40 46 28 40"/><path d="M61 66 C55 52 51 40 51 32"/><path d="M62 66 C63 52 66 40 69 32"/><path d="M63 66 C74 56 86 46 97 40"/>
+          </g>
+        </svg>
+        <span class="art-sticker sticker-top"><span class="sticker-dot"></span>更新至 2026.12.31</span>
+        <span class="art-sticker sticker-bottom">14 条精选 · 42 条原始结果</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notice container" aria-label="内容说明">
+    <span class="notice-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg></span>
+    <p><strong>说明</strong>　以下内容整理自 AnySearch 公开检索结果，并非电子科技大学官方页面。带“第三方”标识的条目来自媒体或公众号，关键信息请以原文和学校官方发布为准。</p>
+  </aside>
+
+  <section class="controls container" aria-label="筛选与搜索">
+    <div class="search-row">
+      <div class="search-field">
+        <label class="sr-only" for="searchInput">在精选结果中搜索</label>
+        <svg class="icon search-icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <input class="search-input" id="searchInput" type="search" name="q" placeholder="搜索标题、摘要或来源…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="clear-btn" id="clearSearch" aria-label="清空搜索内容" hidden>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <p class="result-summary" id="resultSummary" role="status">正在整理精选内容…</p>
+    </div>
+    <div class="tabs" role="group" aria-label="按分类筛选">
+      <button type="button" class="tab" data-filter="all" aria-pressed="true">全部 <span class="tab-count">14</span></button>
+      <button type="button" class="tab" data-filter="campus" aria-pressed="false">校园动态 <span class="tab-count">7</span></button>
+      <button type="button" class="tab" data-filter="research" aria-pressed="false">科研视野 <span class="tab-count">2</span></button>
+      <button type="button" class="tab" data-filter="academics" aria-pressed="false">教学招生 <span class="tab-count">5</span></button>
+    </div>
+  </section>
+
+  <section class="grid-section container" aria-label="精选资讯列表">
+    <h2 class="sr-only">精选资讯</h2>
+    <div class="grid" id="newsGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <svg class="empty-art" viewBox="0 0 160 140" aria-hidden="true" focusable="false">
+        <ellipse cx="80" cy="124" rx="54" ry="8" fill="var(--lav-soft)"/>
+        <circle cx="70" cy="62" r="38" fill="var(--mint-soft)"/>
+        <path d="M98 90l24 23" fill="none" stroke="var(--lav-ink)" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="70" cy="60" r="25" fill="var(--surface)" stroke="var(--lav-ink)" stroke-width="4.5"/>
+        <circle cx="62" cy="57" r="2.6" fill="var(--ink)"/>
+        <circle cx="78" cy="57" r="2.6" fill="var(--ink)"/>
+        <path d="M63 67c4 3.6 9 3.6 13 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M124 26l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2z" fill="var(--yellow-ink)"/>
+        <circle cx="30" cy="38" r="4" fill="var(--pink-soft)"/>
+        <circle cx="128" cy="106" r="5" fill="var(--sky-soft)"/>
+      </svg>
+      <p class="empty-title">没有找到匹配的内容</p>
+      <p class="empty-text">换一组关键词试试，或者清空筛选，看看全部 14 条精选。</p>
+      <button type="button" class="reset-btn" id="resetFilters">清空搜索与筛选</button>
+    </div>
+    <noscript>
+      <p class="noscript">需要启用 JavaScript 才能显示资讯卡片与筛选功能。你也可以直接查看 <a href="data:application/json;charset=utf-8,%7B%0A%20%20%22meta%22%3A%20%7B%0A%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%C2%B7%20%E6%9C%80%E6%96%B0%E5%8A%A8%E6%80%81%E7%B2%BE%E9%80%89%22%2C%0A%20%20%20%20%22engine%22%3A%20%22AnySearch%20Search%20API%22%2C%0A%20%20%20%20%22endpoint%22%3A%20%22https%3A%2F%2Fapi.anysearch.com%2Fv1%2Fsearch%22%2C%0A%20%20%20%20%22retrieved_at%22%3A%20%222027-01-01T03%3A06%3A00%2B08%3A00%22%2C%0A%20%20%20%20%22retrieved_label%22%3A%20%222027-01-01%2003%3A06%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%89%22%2C%0A%20%20%20%20%22api_calls%22%3A%206%2C%0A%20%20%20%20%22stored_queries%22%3A%20%5B%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E6%9C%80%E6%96%B0%20%E6%96%B0%E9%97%BB%202026%E5%B9%B412%E6%9C%88%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E7%A7%91%E7%A0%94%E6%88%90%E6%9E%9C%20%E7%AA%81%E7%A0%B4%202026%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E5%AD%A6%E9%99%A2%20%E6%B4%BB%E5%8A%A8%20%E4%BC%9A%E8%AE%AE%202026%E5%B9%B412%E6%9C%88%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%202027%20%E6%8B%9B%E7%94%9F%20%E6%95%99%E5%AD%A6%20%E9%80%9A%E7%9F%A5%20%E5%85%AC%E7%A4%BA%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22raw_results_unique_urls%22%3A%2042%2C%0A%20%20%20%20%22curated_items%22%3A%2014%2C%0A%20%20%20%20%22note%22%3A%20%22%E9%A1%B5%E9%9D%A2%E4%B8%BA%20AnySearch%20%E6%A3%80%E7%B4%A2%E7%BB%93%E6%9E%9C%E6%B1%87%E7%BC%96%EF%BC%8C%E5%B9%B6%E9%9D%9E%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%AE%98%E6%96%B9%E5%8F%91%E5%B8%83%E9%A1%B5%E9%9D%A2%EF%BC%9B%E5%B8%A6%E2%80%9C%E7%AC%AC%E4%B8%89%E6%96%B9%E2%80%9D%E6%A0%87%E8%AF%86%E7%9A%84%E6%9D%A1%E7%9B%AE%E4%B8%BA%E5%AA%92%E4%BD%93%E6%88%96%E8%87%AA%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90%EF%BC%8C%E5%BB%BA%E8%AE%AE%E4%BB%A5%E5%8E%9F%E6%96%87%E4%B8%8E%E5%AD%A6%E6%A0%A1%E5%AE%98%E6%96%B9%E5%8F%91%E5%B8%83%E4%B8%BA%E5%87%86%E3%80%82%22%0A%20%20%7D%2C%0A%20%20%22items%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%85%9A%E5%A7%94%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%BF%83%E7%BB%84%E6%B7%B1%E5%85%A5%E5%AD%A6%E4%B9%A0%E8%B4%AF%E5%BD%BB%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%80%BB%E4%B9%A6%E8%AE%B0%E5%AF%B9%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BD%9C%E5%87%BA%E7%9A%84%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA%E7%B2%BE%E7%A5%9E%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1002%2F47103.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%20%C2%B7%20%E7%84%A6%E7%82%B9%E6%96%B0%E9%97%BB%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8831%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-31%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%85%9A%E5%A7%94%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%BF%83%E7%BB%84%E5%8F%AC%E5%BC%80%E9%9B%86%E4%BD%93%E5%AD%A6%E4%B9%A0%E4%BC%9A%E8%AE%AE%EF%BC%8C%E6%B7%B1%E5%85%A5%E5%AD%A6%E4%B9%A0%E8%B4%AF%E5%BD%BB%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%80%BB%E4%B9%A6%E8%AE%B0%E5%AF%B9%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BD%9C%E5%87%BA%E7%9A%84%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA%E7%B2%BE%E7%A5%9E%EF%BC%8C%E8%B4%AF%E9%80%9A%E5%AD%A6%E4%B9%A0%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E7%B2%BE%E7%A5%9E%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22peach%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%BC%80%E5%B1%952026%E5%B9%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%AE%89%E5%85%A8%E6%95%99%E8%82%B2%E5%9F%B9%E8%AE%AD%E6%9A%A8%E5%BA%94%E6%80%A5%E6%BC%94%E7%BB%83%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1003%2F47139.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8829%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-29%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8829%E6%97%A5%EF%BC%8C2026%E5%B9%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%AE%89%E5%85%A8%E6%95%99%E8%82%B2%E5%9F%B9%E8%AE%AD%E6%9A%A8%E5%BA%94%E6%80%A5%E6%BC%94%E7%BB%83%E5%9C%A8%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E4%B8%BE%E8%A1%8C%E3%80%82%E5%89%AF%E6%A0%A1%E9%95%BF%E7%BD%97%E5%85%89%E6%98%A5%E5%87%BA%E5%B8%AD%E5%B9%B6%E8%AE%B2%E8%AF%9D%EF%BC%8C%E7%9B%B8%E5%85%B3%E8%81%8C%E8%83%BD%E9%83%A8%E9%97%A8%E3%80%81%E5%AD%A6%E9%99%A2%E8%B4%9F%E8%B4%A3%E4%BA%BA%EF%BC%8C%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E4%BA%BA%E5%91%98%E5%8F%8A%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%B8%88%E7%94%9F%E5%8F%82%E5%8A%A0%E3%80%82%22%2C%0A%20%20%20%20%20%20%22facts%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%5B%22%E6%97%B6%E9%97%B4%22%2C%20%2212%E6%9C%8829%E6%97%A5%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22%E5%9C%B0%E7%82%B9%22%2C%20%22%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22%E8%A7%84%E6%A8%A1%22%2C%20%22600%20%E4%BD%99%E5%90%8D%E5%B8%88%E7%94%9F%22%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-3%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22pink%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E6%89%BF%E5%8A%9E2026%E2%80%9C%E9%87%91%E7%A0%96%E6%9C%AA%E6%9D%A5%E2%80%9D%E7%A7%91%E5%B9%BB%E5%88%9B%E4%BD%9C%E5%88%9B%E6%96%B0%E8%B5%9B%E9%A1%B9%E9%A2%81%E5%A5%96%E5%85%B8%E7%A4%BC%E6%9A%A8%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1004%2F47138.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8825%E6%97%A5%E2%80%9427%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-27%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8825%E6%97%A5%E8%87%B327%E6%97%A5%EF%BC%8C2026%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E6%9A%A8%E9%87%91%E7%A0%96%E5%9B%BD%E5%AE%B6%E6%8A%80%E8%83%BD%E5%8F%91%E5%B1%95%E4%B8%8E%E6%8A%80%E6%9C%AF%E5%88%9B%E6%96%B0%E5%A4%A7%E8%B5%9B%E2%80%9C%E9%87%91%E7%A0%96%E6%9C%AA%E6%9D%A5%E2%80%9D%E7%A7%91%E5%B9%BB%E5%88%9B%E4%BD%9C%E5%88%9B%E6%96%B0%E8%B5%9B%E9%A1%B9%E9%A2%81%E5%A5%96%E5%85%B8%E7%A4%BC%E6%9A%A8%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%9C%A8%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E4%B8%BE%E8%A1%8C%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-4%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22sky%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%A4%96%E5%9B%BD%E8%AF%AD%E5%AD%A6%E9%99%A2%E7%AD%BE%E7%BD%B2%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E4%BA%A4%E5%8F%89%E5%AD%A6%E7%A7%91%E5%BB%BA%E8%AE%BE%E4%B8%8E%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%B7%A8%E6%A0%A1%E5%8D%8F%E5%90%8C%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.fl.uestc.edu.cn%2Finfo%2F1019%2F10519.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%A4%96%E5%9B%BD%E8%AF%AD%E5%AD%A6%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22fl.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8824%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-24%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%222026%E5%B9%B412%E6%9C%8823%E6%97%A5%E8%87%B325%E6%97%A5%EF%BC%8C%E4%B8%AD%E5%9B%BD%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E5%A4%A7%E4%BC%9A%E5%9C%A8%E6%B1%9F%E8%8B%8F%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%B8%BE%E8%A1%8C%E3%80%8212%E6%9C%8824%E6%97%A5%E4%B8%8B%E5%8D%88%EF%BC%8C%E5%A4%A7%E4%BC%9A%E4%B8%BE%E8%A1%8C%E6%88%90%E6%9E%9C%E5%8F%91%E5%B8%83%E6%9A%A8%E7%AD%BE%E7%BA%A6%E4%BB%AA%E5%BC%8F%EF%BC%8C%E9%A6%96%E9%A1%B9%E8%AE%AE%E7%A8%8B%E4%B8%BA%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E4%BA%A4%E5%8F%89%E5%AD%A6%E7%A7%91%E5%BB%BA%E8%AE%BE%E4%B8%8E%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%B7%A8%E6%A0%A1%E5%8D%8F%E5%90%8C%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%E7%AD%BE%E7%BA%A6%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-5%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%E5%8F%AC%E5%BC%80%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%A0%94%E8%AE%A8%E4%BC%9A%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.math.uestc.edu.cn%2Finfo%2F1033%2F10481.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22math.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8824%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-24%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8824%E6%97%A5%EF%BC%8C%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%E5%8F%AC%E5%BC%80%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%A0%94%E8%AE%A8%E4%BC%9A%E3%80%82%E4%BC%9A%E8%AE%AE%E7%94%B1%E9%99%A2%E9%95%BF%E5%BE%90%E7%AB%8B%E4%BC%9F%E4%B8%BB%E6%8C%81%EF%BC%8C%E8%BF%91%E4%B8%89%E5%8D%81%E4%BD%8D%E6%95%99%E5%B8%88%E5%8F%82%E5%8A%A0%EF%BC%8C%E8%81%9A%E7%84%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%83%8C%E6%99%AF%E4%B8%8B%E6%95%B0%E5%AD%A6%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%9B%B8%E5%85%B3%E8%AE%AE%E9%A2%98%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-6%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22yellow%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%9F%BA%E5%B1%82%E5%85%9A%E7%BB%84%E7%BB%87%E5%BC%80%E5%B1%952026%E5%B9%B4%E7%AC%AC%E4%B8%89%E6%AC%A1%E9%9B%86%E4%B8%AD%E5%A4%A7%E8%AF%BE%E4%BA%A4%E6%B5%81%E7%A0%94%E8%AE%A8%EF%BC%88%E4%BA%8C%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1047%2F47121.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8822%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-22%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8822%E6%97%A5%EF%BC%8C%E5%AD%A6%E6%A0%A1%E4%B8%BE%E8%A1%8C2026%E5%B9%B4%E5%85%9A%E5%91%98%E5%9F%BA%E6%9C%AC%E5%9F%B9%E8%AE%AD%E7%AC%AC%E4%B8%89%E6%AC%A1%E9%9B%86%E4%B8%AD%E5%A4%A7%E8%AF%BE%EF%BC%8C%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%A4%AE%E5%85%9A%E6%A0%A1%EF%BC%88%E5%9B%BD%E5%AE%B6%E8%A1%8C%E6%94%BF%E5%AD%A6%E9%99%A2%EF%BC%89%E5%88%86%E7%AE%A1%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C%E7%9A%84%E5%89%AF%E6%A0%A1%E9%95%BF%EF%BC%88%E5%89%AF%E9%99%A2%E9%95%BF%EF%BC%89%E8%B0%A2%E6%98%A5%E6%B6%9B%E6%95%99%E6%8E%88%E8%AE%B2%E6%8E%88%E7%9A%84%E4%B8%93%E9%A2%98%E8%AF%BE%E7%A8%8B%EF%BC%8C%E5%90%84%E5%9F%BA%E5%B1%82%E5%85%9A%E7%BB%84%E7%BB%87%E5%BC%80%E5%B1%95%E4%BA%A4%E6%B5%81%E7%A0%94%E8%AE%A8%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-7%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%85%9A%E5%A7%94%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%85%A8%E4%BD%93%EF%BC%88%E6%89%A9%E5%A4%A7%EF%BC%89%E4%BC%9A%E8%AE%AE%E5%AE%A1%E8%AE%AE%E9%80%9A%E8%BF%87%E3%80%8A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%8F%91%E5%B1%95%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92%E3%80%8B%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1002%2F46601.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%20%C2%B7%20%E7%84%A6%E7%82%B9%E6%96%B0%E9%97%BB%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8815%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-15%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8814%E6%97%A5%EF%BC%8C%E4%B8%AD%E5%9B%BD%E5%85%B1%E4%BA%A7%E5%85%9A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%A7%94%E5%91%98%E4%BC%9A%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%85%A8%E4%BD%93%EF%BC%88%E6%89%A9%E5%A4%A7%EF%BC%89%E4%BC%9A%E8%AE%AE%E5%9C%A8%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E5%8F%AC%E5%BC%80%E3%80%82%E6%A0%A1%E5%85%9A%E5%A7%94%E4%B9%A6%E8%AE%B0%E6%9B%B9%E8%90%8D%E4%B8%BB%E6%8C%81%E5%B9%B6%E8%AE%B2%E8%AF%9D%EF%BC%8C%E4%BC%9A%E8%AE%AE%E5%AE%A1%E8%AE%AE%E9%80%9A%E8%BF%87%E3%80%8A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%8F%91%E5%B1%95%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92%E3%80%8B%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22research-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22research%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E7%A7%91%E7%A0%94%E8%A7%86%E9%87%8E%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%8C%E6%9C%80%E6%96%B0%20Nature%20Photonics%EF%BC%81%22%2C%0A%20%20%20%20%20%20%22subtitle%22%3A%20%22VO%E2%82%82%20%E5%8A%A8%E6%80%81%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E4%BD%93%EF%BC%8C%E8%AE%A9%E4%B8%AD%E7%BA%A2%E5%A4%96%E6%BF%80%E5%85%89%E5%99%A8%E5%85%BC%E5%BE%97%E9%AB%98%E5%B3%B0%E5%80%BC%E5%8A%9F%E7%8E%87%E4%B8%8E%E5%A4%A7%E8%84%89%E5%86%B2%E8%83%BD%E9%87%8F%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20261208A04QB100%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E9%AB%98%E5%88%86%E5%AD%90%E7%A7%91%E5%AD%A6%E5%89%8D%E6%B2%BF%EF%BC%88%E8%85%BE%E8%AE%AF%E6%96%B0%E9%97%BB%E8%BD%AC%E8%BD%BD%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.qq.com%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20false%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%888%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-08%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E9%9F%A6%E6%99%A8%E6%95%99%E6%8E%88%E3%80%81%E7%8E%8B%E4%B8%9C%E5%8D%87%E5%89%AF%E6%95%99%E6%8E%88%E4%B8%8E%E4%B8%AD%E7%A7%91%E9%99%A2%E4%B8%8A%E6%B5%B7%E7%A1%85%E9%85%B8%E7%9B%90%E7%A0%94%E7%A9%B6%E6%89%80%E6%9B%B9%E9%80%8A%E7%A0%94%E7%A9%B6%E5%91%98%E3%80%81%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%9B%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E4%BB%87%E6%88%90%E4%BC%9F%E6%95%99%E6%8E%88%E5%90%88%E4%BD%9C%EF%BC%8C%E6%8F%90%E5%87%BA%E2%80%9C%E5%8A%A8%E6%80%81%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E4%BD%93%E2%80%9D%E6%A6%82%E5%BF%B5%E3%80%82%E7%A0%94%E7%A9%B6%E5%9B%A2%E9%98%9F%E5%9F%BA%E4%BA%8E%E4%BA%8C%E6%B0%A7%E5%8C%96%E9%92%92%E7%BB%9D%E7%BC%98%E4%BD%93%E2%80%94%E9%87%91%E5%B1%9E%E7%9B%B8%E5%8F%98%EF%BC%8C%E5%9C%A8%202.8%20%CE%BCm%20%E6%B3%A2%E6%AE%B5%E5%AE%9E%E7%8E%B0%E7%BA%A6%2093.2%25%20%E8%B0%83%E5%88%B6%E6%B7%B1%E5%BA%A6%E7%9A%84%20VO%E2%82%82%20%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E9%95%9C%EF%BC%8C%E5%B9%B6%E7%94%A8%E4%BA%8E%E8%A2%AB%E5%8A%A8%E8%B0%83%20Q%20%E4%B8%AD%E7%BA%A2%E5%A4%96%E5%85%89%E7%BA%A4%E6%BF%80%E5%85%89%E5%99%A8%E3%80%82%22%2C%0A%20%20%20%20%20%20%22metrics%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%5B%2293.2%25%22%2C%20%22%E8%B0%83%E5%88%B6%E6%B7%B1%E5%BA%A6%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%2219%20ns%22%2C%20%22%E8%84%89%E5%86%B2%E5%AE%BD%E5%BA%A6%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%226.31%20%CE%BCJ%22%2C%20%22%E5%8D%95%E8%84%89%E5%86%B2%E8%83%BD%E9%87%8F%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22332%20W%22%2C%20%22%E5%B3%B0%E5%80%BC%E5%8A%9F%E7%8E%87%22%5D%0A%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%22caveat%22%3A%20%22%E7%AC%AC%E4%B8%89%E6%96%B9%E5%AD%A6%E6%9C%AF%E5%85%AC%E4%BC%97%E5%8F%B7%E6%8A%A5%E9%81%93%EF%BC%8C%E8%AE%BA%E6%96%87%E4%BF%A1%E6%81%AF%E8%AF%B7%E4%BB%A5%20Nature%20Photonics%20%E5%8E%9F%E6%96%87%E4%B8%BA%E5%87%86%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22research-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22research%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E7%A7%91%E7%A0%94%E8%A7%86%E9%87%8E%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22pink%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%91%A8%E6%B6%9B%E8%B0%88AI%E5%AA%92%E4%BD%93%E8%BD%AC%E5%9E%8B%EF%BC%9A%E5%91%8A%E5%88%AB%E4%BB%BB%E5%8A%A1%E5%9E%8B%E6%8B%BC%E5%87%91%EF%BC%8C%E6%9D%83%E5%A8%81%E8%AF%AD%E6%96%99%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9C%BA%E6%99%AF%E6%88%90%E5%85%B3%E9%94%AE%E7%AA%81%E7%A0%B4%E5%8F%A3%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.pconline.com.cn%2F2188%2F21881582.html%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22PConline%20%E5%A4%AA%E5%B9%B3%E6%B4%8B%E7%A7%91%E6%8A%80%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.pconline.com.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20false%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8825%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-25%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%9C%A82026%E6%99%BA%E5%AA%92%E4%BD%9350%E4%BA%BA%E4%BC%9A%E8%AE%AE%E4%B8%8A%EF%BC%8C%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E6%8E%88%E5%91%A8%E6%B6%9B%E6%8C%87%E5%87%BA%EF%BC%8CAI%20%E5%8A%A9%E5%8A%9B%E5%AA%92%E4%BD%93%E9%9C%80%E4%BB%8E%E5%8D%95%E7%82%B9%E8%BE%85%E5%8A%A9%E8%BF%88%E5%90%91%E7%B2%BE%E5%93%81%E5%8C%96%E7%94%9F%E4%BA%A7%E4%B8%8E%E4%B8%80%E7%AB%99%E5%BC%8F%E6%96%B9%E6%A1%88%E3%80%82%E4%BB%96%E5%BC%BA%E8%B0%83%EF%BC%8C%E5%AA%92%E4%BD%93%E6%95%B0%E6%8D%AE%E8%B5%84%E4%BA%A7%E5%8C%96%E7%9A%84%E5%85%B3%E9%94%AE%E5%9C%A8%E4%BA%8E%E6%89%93%E9%80%A0%E6%9D%83%E5%A8%81%E7%8B%AC%E7%89%B9%E8%AF%AD%E6%96%99%EF%BC%8C%E5%B9%B6%E6%8E%A2%E7%B4%A2%E5%9F%BA%E4%BA%8E%20RAG%20%E7%9A%84%E6%94%B6%E8%B4%B9%E6%A8%A1%E5%BC%8F%EF%BC%9B%E9%92%88%E5%AF%B9%20AI%20%E5%B9%BB%E8%A7%89%EF%BC%8C%E4%BB%96%E6%8F%90%E5%87%BA%E4%BE%9D%E6%89%98%E5%8F%AF%E4%BF%A1%E6%95%B0%E6%8D%AE%E5%BA%93%E5%92%8C%E2%80%9C%E5%88%86%E6%AD%A7%E4%BB%B2%E8%A3%81%E6%9C%BA%E5%88%B6%E2%80%9D%E5%8A%A0%E4%BB%A5%E7%BC%93%E8%A7%A3%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22peach%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%222026%E5%B9%B4%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E2%80%9C%E5%8D%93%E8%B6%8A%E6%95%99%E5%AD%A6%E5%A5%96%E2%80%9D%E2%80%9C%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9%E5%88%9B%E6%96%B0%E7%A4%BA%E8%8C%83%E5%A5%96%E2%80%9D%E2%80%9C%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E2%80%9D%E6%8B%9F%E8%8E%B7%E5%A5%96%E4%BA%BA%E5%91%98%E5%85%AC%E7%A4%BA%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.jwc.uestc.edu.cn%2Finfo%2F1128%2F24662.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E5%8A%A1%E5%A4%84%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22www.jwc.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%22%E7%BA%A6%2012%E6%9C%8830%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-30%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E6%95%99%E5%8A%A1%E5%A4%84%E5%8F%91%E5%B8%832026%E5%B9%B4%E2%80%9C%E5%8D%93%E8%B6%8A%E6%95%99%E5%AD%A6%E5%A5%96%E2%80%9D%E2%80%9C%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9%E5%88%9B%E6%96%B0%E7%A4%BA%E8%8C%83%E5%A5%96%E2%80%9D%E2%80%9C%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E2%80%9D%E6%8B%9F%E8%8E%B7%E5%A5%96%E4%BA%BA%E5%91%98%E5%85%AC%E7%A4%BA%E3%80%82%E6%A3%80%E7%B4%A2%E6%91%98%E8%A6%81%E6%98%BE%E7%A4%BA%EF%BC%8C%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B%E5%AD%A6%E9%99%A2%E8%A6%83%E6%98%8A%E6%B4%81%E4%BD%8D%E5%88%97%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E5%90%8D%E5%8D%95%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22sky%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62026%E5%B9%B4%E6%96%B0%E5%A2%9E%E5%AD%A6%E5%A3%AB%E5%AD%A6%E4%BD%8D%E6%8E%88%E4%BA%88%E4%B8%93%E4%B8%9A%E5%85%AC%E7%A4%BA%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.jwc.uestc.edu.cn%2Finfo%2F1121%2F24656.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E5%8A%A1%E5%A4%84%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22www.jwc.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%22%E7%BA%A6%2012%E6%9C%8826%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-26%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%BB%8F%E4%B8%93%E5%AE%B6%E7%BB%84%E8%AF%84%E5%AE%A1%E3%80%81%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%AD%A6%E4%BD%8D%E8%AF%84%E5%AE%9A%E5%A7%94%E5%91%98%E4%BC%9A%E5%AE%A1%E6%A0%B8%EF%BC%8C%E5%90%8C%E6%84%8F%E6%96%B0%E5%A2%9E%204%20%E4%B8%AA%E4%B8%93%E4%B8%9A%E4%B8%BA%E5%AD%A6%E5%A3%AB%E5%AD%A6%E4%BD%8D%E6%8E%88%E4%BA%88%E4%B8%93%E4%B8%9A%EF%BC%8C%E7%8E%B0%E4%BA%88%E5%85%AC%E7%A4%BA%E3%80%82%22%2C%0A%20%20%20%20%20%20%22majors%22%3A%20%5B%22%E4%BD%8E%E7%A9%BA%E6%8A%80%E6%9C%AF%E4%B8%8E%E5%B7%A5%E7%A8%8B%22%2C%20%22%E9%87%8F%E5%AD%90%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%22%2C%20%22%E5%A4%A7%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86%E4%B8%8E%E5%BA%94%E7%94%A8%22%2C%20%22%E4%BE%9B%E5%BA%94%E9%93%BE%E7%AE%A1%E7%90%86%22%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-3%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22yellow%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62026%E5%B9%B412%E6%9C%88%E6%AF%95%E4%B8%9A%E7%A0%94%E7%A9%B6%E7%94%9F%E7%A6%BB%E6%A0%A1%E6%89%8B%E7%BB%AD%E5%8A%9E%E7%90%86%E6%8C%87%E5%8D%97%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fgr.uestc.edu.cn%2Finfo%2F1087%2F7176.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22gr.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8822%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-22%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%222026%E5%B9%B412%E6%9C%88%E6%AF%95%E4%B8%9A%E7%A0%94%E7%A9%B6%E7%94%9F%E4%BB%8E%E5%8D%B3%E6%97%A5%E8%B5%B7%E5%8F%AF%E6%8C%89%E6%8C%87%E5%8D%97%E6%8F%90%E5%89%8D%E5%8A%9E%E7%90%86%E9%83%A8%E5%88%86%E7%A6%BB%E6%A0%A1%E6%89%8B%E7%BB%AD%EF%BC%8C%E6%89%80%E6%9C%89%E7%8E%AF%E8%8A%82%E5%BA%94%E5%9C%A8%E6%9C%AC%E5%AD%A6%E6%9C%9F%E7%BB%93%E6%9D%9F%E5%89%8D%E5%8A%9E%E7%90%86%E5%AE%8C%E6%AF%95%E3%80%82%E7%9B%B8%E5%85%B3%E4%BA%8B%E9%A1%B9%E9%80%9A%E8%BF%87%E7%A0%94%E7%A9%B6%E7%94%9F%E6%95%99%E8%82%B2%E7%BB%BC%E5%90%88%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%EF%BC%88GMIS%20%E7%B3%BB%E7%BB%9F%EF%BC%89%E5%8A%9E%E7%90%86%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-4%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62027%E7%BA%A7%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E6%8A%A5%E5%90%8D%E9%80%9A%E7%9F%A5%EF%BC%88%E7%A7%8B%E5%AD%A3%E6%89%B9%E6%AC%A1%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fyz.uestc.edu.cn%2Finfo%2F1004%2F6018.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22yz.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2210%E6%9C%8827%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-10-27%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%8F%91%E5%B8%832027%E7%BA%A7%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E6%8A%A5%E5%90%8D%E9%80%9A%E7%9F%A5%EF%BC%88%E7%A7%8B%E5%AD%A3%E6%89%B9%E6%AC%A1%EF%BC%89%E3%80%82%E7%A1%95%E5%8D%9A%E8%BF%9E%E8%AF%BB%E6%8A%A5%E5%90%8D%E6%97%B6%E9%97%B4%E4%B8%BA2026%E5%B9%B410%E2%80%9411%E6%9C%88%EF%BC%9B%E6%99%AE%E9%80%9A%E6%8B%9B%E8%80%83%E5%88%86%E4%B8%BA2026%E5%B9%B4%E7%A7%8B%E5%AD%A3%E5%92%8C2027%E5%B9%B4%E6%98%A5%E5%AD%A3%E4%B8%A4%E4%B8%AA%E6%89%B9%E6%AC%A1%EF%BC%8C%E5%85%B7%E4%BD%93%E6%8A%A5%E8%80%83%E8%A6%81%E6%B1%82%E8%AF%A6%E8%A7%81%E5%AD%A6%E6%A0%A1%E5%92%8C%E6%8B%9B%E7%94%9F%E5%AD%A6%E9%99%A2%E5%90%8E%E7%BB%AD%E5%8F%91%E5%B8%83%E7%9A%84%E9%80%9A%E7%9F%A5%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-5%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62027%E5%B9%B4%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%AB%A0%E7%A8%8B%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fyz.uestc.edu.cn%2Finfo%2F1081%2F5968.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22yz.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2210%E6%9C%888%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-10-08%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%E5%8F%91%E5%B8%832027%E5%B9%B4%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%AB%A0%E7%A8%8B%E3%80%82%E5%AD%A6%E6%A0%A1%E5%A7%8B%E5%BB%BA%E4%BA%8E1956%E5%B9%B4%EF%BC%8C%E5%8E%9F%E5%90%8D%E6%88%90%E9%83%BD%E7%94%B5%E8%AE%AF%E5%B7%A5%E7%A8%8B%E5%AD%A6%E9%99%A2%EF%BC%8C%E6%98%AF%E6%95%99%E8%82%B2%E9%83%A8%E7%9B%B4%E5%B1%9E%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%A4%A7%E5%AD%A6%EF%BC%8C%E9%A6%96%E6%89%B9%E5%9B%BD%E5%AE%B6%E2%80%9C211%E5%B7%A5%E7%A8%8B%E2%80%9D%E2%80%9C985%E5%B7%A5%E7%A8%8B%E2%80%9D%E5%92%8C%E2%80%9C%E5%8F%8C%E4%B8%80%E6%B5%81%E2%80%9D%E5%BB%BA%E8%AE%BE%E9%AB%98%E6%A0%A1%E3%80%82%22%0A%20%20%20%20%7D%0A%20%20%5D%0A%7D%0A">精选数据（JSON）</a>。</p>
+    </noscript>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand">成电势报 <span>UESTC · ANYSEARCH</span></p>
+      <p class="footer-note">由 AnySearch Search API 检索并精选 · 检索时间 2027-01-01 03:06（北京时间）</p>
+    </div>
+    <nav class="footer-links" aria-label="页脚链接">
+      <a href="data:application/json;charset=utf-8,%7B%0A%20%20%22meta%22%3A%20%7B%0A%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%C2%B7%20%E6%9C%80%E6%96%B0%E5%8A%A8%E6%80%81%E7%B2%BE%E9%80%89%22%2C%0A%20%20%20%20%22engine%22%3A%20%22AnySearch%20Search%20API%22%2C%0A%20%20%20%20%22endpoint%22%3A%20%22https%3A%2F%2Fapi.anysearch.com%2Fv1%2Fsearch%22%2C%0A%20%20%20%20%22retrieved_at%22%3A%20%222027-01-01T03%3A06%3A00%2B08%3A00%22%2C%0A%20%20%20%20%22retrieved_label%22%3A%20%222027-01-01%2003%3A06%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%89%22%2C%0A%20%20%20%20%22api_calls%22%3A%206%2C%0A%20%20%20%20%22stored_queries%22%3A%20%5B%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E6%9C%80%E6%96%B0%20%E6%96%B0%E9%97%BB%202026%E5%B9%B412%E6%9C%88%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E7%A7%91%E7%A0%94%E6%88%90%E6%9E%9C%20%E7%AA%81%E7%A0%B4%202026%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%20%E5%AD%A6%E9%99%A2%20%E6%B4%BB%E5%8A%A8%20%E4%BC%9A%E8%AE%AE%202026%E5%B9%B412%E6%9C%88%22%2C%0A%20%20%20%20%20%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%202027%20%E6%8B%9B%E7%94%9F%20%E6%95%99%E5%AD%A6%20%E9%80%9A%E7%9F%A5%20%E5%85%AC%E7%A4%BA%22%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22raw_results_unique_urls%22%3A%2042%2C%0A%20%20%20%20%22curated_items%22%3A%2014%2C%0A%20%20%20%20%22note%22%3A%20%22%E9%A1%B5%E9%9D%A2%E4%B8%BA%20AnySearch%20%E6%A3%80%E7%B4%A2%E7%BB%93%E6%9E%9C%E6%B1%87%E7%BC%96%EF%BC%8C%E5%B9%B6%E9%9D%9E%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%AE%98%E6%96%B9%E5%8F%91%E5%B8%83%E9%A1%B5%E9%9D%A2%EF%BC%9B%E5%B8%A6%E2%80%9C%E7%AC%AC%E4%B8%89%E6%96%B9%E2%80%9D%E6%A0%87%E8%AF%86%E7%9A%84%E6%9D%A1%E7%9B%AE%E4%B8%BA%E5%AA%92%E4%BD%93%E6%88%96%E8%87%AA%E5%AA%92%E4%BD%93%E6%9D%A5%E6%BA%90%EF%BC%8C%E5%BB%BA%E8%AE%AE%E4%BB%A5%E5%8E%9F%E6%96%87%E4%B8%8E%E5%AD%A6%E6%A0%A1%E5%AE%98%E6%96%B9%E5%8F%91%E5%B8%83%E4%B8%BA%E5%87%86%E3%80%82%22%0A%20%20%7D%2C%0A%20%20%22items%22%3A%20%5B%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%85%9A%E5%A7%94%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%BF%83%E7%BB%84%E6%B7%B1%E5%85%A5%E5%AD%A6%E4%B9%A0%E8%B4%AF%E5%BD%BB%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%80%BB%E4%B9%A6%E8%AE%B0%E5%AF%B9%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BD%9C%E5%87%BA%E7%9A%84%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA%E7%B2%BE%E7%A5%9E%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1002%2F47103.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%20%C2%B7%20%E7%84%A6%E7%82%B9%E6%96%B0%E9%97%BB%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8831%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-31%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%85%9A%E5%A7%94%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%BF%83%E7%BB%84%E5%8F%AC%E5%BC%80%E9%9B%86%E4%BD%93%E5%AD%A6%E4%B9%A0%E4%BC%9A%E8%AE%AE%EF%BC%8C%E6%B7%B1%E5%85%A5%E5%AD%A6%E4%B9%A0%E8%B4%AF%E5%BD%BB%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%80%BB%E4%B9%A6%E8%AE%B0%E5%AF%B9%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BD%9C%E5%87%BA%E7%9A%84%E9%87%8D%E8%A6%81%E6%8C%87%E7%A4%BA%E7%B2%BE%E7%A5%9E%EF%BC%8C%E8%B4%AF%E9%80%9A%E5%AD%A6%E4%B9%A0%E5%85%A8%E5%9B%BD%E9%AB%98%E6%A0%A1%E6%80%9D%E6%83%B3%E6%94%BF%E6%B2%BB%E5%B7%A5%E4%BD%9C%E4%BC%9A%E8%AE%AE%E7%B2%BE%E7%A5%9E%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22peach%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%BC%80%E5%B1%952026%E5%B9%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%AE%89%E5%85%A8%E6%95%99%E8%82%B2%E5%9F%B9%E8%AE%AD%E6%9A%A8%E5%BA%94%E6%80%A5%E6%BC%94%E7%BB%83%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1003%2F47139.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8829%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-29%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8829%E6%97%A5%EF%BC%8C2026%E5%B9%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%AE%89%E5%85%A8%E6%95%99%E8%82%B2%E5%9F%B9%E8%AE%AD%E6%9A%A8%E5%BA%94%E6%80%A5%E6%BC%94%E7%BB%83%E5%9C%A8%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E4%B8%BE%E8%A1%8C%E3%80%82%E5%89%AF%E6%A0%A1%E9%95%BF%E7%BD%97%E5%85%89%E6%98%A5%E5%87%BA%E5%B8%AD%E5%B9%B6%E8%AE%B2%E8%AF%9D%EF%BC%8C%E7%9B%B8%E5%85%B3%E8%81%8C%E8%83%BD%E9%83%A8%E9%97%A8%E3%80%81%E5%AD%A6%E9%99%A2%E8%B4%9F%E8%B4%A3%E4%BA%BA%EF%BC%8C%E5%AE%89%E5%85%A8%E7%AE%A1%E7%90%86%E4%BA%BA%E5%91%98%E5%8F%8A%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%B8%88%E7%94%9F%E5%8F%82%E5%8A%A0%E3%80%82%22%2C%0A%20%20%20%20%20%20%22facts%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%5B%22%E6%97%B6%E9%97%B4%22%2C%20%2212%E6%9C%8829%E6%97%A5%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22%E5%9C%B0%E7%82%B9%22%2C%20%22%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22%E8%A7%84%E6%A8%A1%22%2C%20%22600%20%E4%BD%99%E5%90%8D%E5%B8%88%E7%94%9F%22%5D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-3%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22pink%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E6%89%BF%E5%8A%9E2026%E2%80%9C%E9%87%91%E7%A0%96%E6%9C%AA%E6%9D%A5%E2%80%9D%E7%A7%91%E5%B9%BB%E5%88%9B%E4%BD%9C%E5%88%9B%E6%96%B0%E8%B5%9B%E9%A1%B9%E9%A2%81%E5%A5%96%E5%85%B8%E7%A4%BC%E6%9A%A8%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1004%2F47138.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8825%E6%97%A5%E2%80%9427%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-27%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8825%E6%97%A5%E8%87%B327%E6%97%A5%EF%BC%8C2026%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E6%9A%A8%E9%87%91%E7%A0%96%E5%9B%BD%E5%AE%B6%E6%8A%80%E8%83%BD%E5%8F%91%E5%B1%95%E4%B8%8E%E6%8A%80%E6%9C%AF%E5%88%9B%E6%96%B0%E5%A4%A7%E8%B5%9B%E2%80%9C%E9%87%91%E7%A0%96%E6%9C%AA%E6%9D%A5%E2%80%9D%E7%A7%91%E5%B9%BB%E5%88%9B%E4%BD%9C%E5%88%9B%E6%96%B0%E8%B5%9B%E9%A1%B9%E9%A2%81%E5%A5%96%E5%85%B8%E7%A4%BC%E6%9A%A8%E7%B3%BB%E5%88%97%E6%B4%BB%E5%8A%A8%E5%9C%A8%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E4%B8%BE%E8%A1%8C%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-4%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22sky%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%A4%96%E5%9B%BD%E8%AF%AD%E5%AD%A6%E9%99%A2%E7%AD%BE%E7%BD%B2%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E4%BA%A4%E5%8F%89%E5%AD%A6%E7%A7%91%E5%BB%BA%E8%AE%BE%E4%B8%8E%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%B7%A8%E6%A0%A1%E5%8D%8F%E5%90%8C%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.fl.uestc.edu.cn%2Finfo%2F1019%2F10519.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%A4%96%E5%9B%BD%E8%AF%AD%E5%AD%A6%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22fl.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8824%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-24%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%222026%E5%B9%B412%E6%9C%8823%E6%97%A5%E8%87%B325%E6%97%A5%EF%BC%8C%E4%B8%AD%E5%9B%BD%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E5%A4%A7%E4%BC%9A%E5%9C%A8%E6%B1%9F%E8%8B%8F%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%B8%BE%E8%A1%8C%E3%80%8212%E6%9C%8824%E6%97%A5%E4%B8%8B%E5%8D%88%EF%BC%8C%E5%A4%A7%E4%BC%9A%E4%B8%BE%E8%A1%8C%E6%88%90%E6%9E%9C%E5%8F%91%E5%B8%83%E6%9A%A8%E7%AD%BE%E7%BA%A6%E4%BB%AA%E5%BC%8F%EF%BC%8C%E9%A6%96%E9%A1%B9%E8%AE%AE%E7%A8%8B%E4%B8%BA%E8%AF%AD%E8%A8%80%E7%A7%91%E5%AD%A6%E4%BA%A4%E5%8F%89%E5%AD%A6%E7%A7%91%E5%BB%BA%E8%AE%BE%E4%B8%8E%E4%BA%BA%E6%89%8D%E5%9F%B9%E5%85%BB%E8%B7%A8%E6%A0%A1%E5%8D%8F%E5%90%8C%E6%88%98%E7%95%A5%E5%90%88%E4%BD%9C%E7%AD%BE%E7%BA%A6%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-5%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%E5%8F%AC%E5%BC%80%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%A0%94%E8%AE%A8%E4%BC%9A%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.math.uestc.edu.cn%2Finfo%2F1033%2F10481.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22math.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8824%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-24%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8824%E6%97%A5%EF%BC%8C%E6%95%B0%E5%AD%A6%E5%AD%A6%E9%99%A2%E5%8F%AC%E5%BC%80%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%A0%94%E8%AE%A8%E4%BC%9A%E3%80%82%E4%BC%9A%E8%AE%AE%E7%94%B1%E9%99%A2%E9%95%BF%E5%BE%90%E7%AB%8B%E4%BC%9F%E4%B8%BB%E6%8C%81%EF%BC%8C%E8%BF%91%E4%B8%89%E5%8D%81%E4%BD%8D%E6%95%99%E5%B8%88%E5%8F%82%E5%8A%A0%EF%BC%8C%E8%81%9A%E7%84%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%83%8C%E6%99%AF%E4%B8%8B%E6%95%B0%E5%AD%A6%E4%B8%93%E4%B8%9A%E5%BB%BA%E8%AE%BE%E4%B8%8E%E8%AF%BE%E7%A8%8B%E6%94%B9%E9%9D%A9%E7%9B%B8%E5%85%B3%E8%AE%AE%E9%A2%98%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-6%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22yellow%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%9F%BA%E5%B1%82%E5%85%9A%E7%BB%84%E7%BB%87%E5%BC%80%E5%B1%952026%E5%B9%B4%E7%AC%AC%E4%B8%89%E6%AC%A1%E9%9B%86%E4%B8%AD%E5%A4%A7%E8%AF%BE%E4%BA%A4%E6%B5%81%E7%A0%94%E8%AE%A8%EF%BC%88%E4%BA%8C%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1047%2F47121.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8822%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-22%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8822%E6%97%A5%EF%BC%8C%E5%AD%A6%E6%A0%A1%E4%B8%BE%E8%A1%8C2026%E5%B9%B4%E5%85%9A%E5%91%98%E5%9F%BA%E6%9C%AC%E5%9F%B9%E8%AE%AD%E7%AC%AC%E4%B8%89%E6%AC%A1%E9%9B%86%E4%B8%AD%E5%A4%A7%E8%AF%BE%EF%BC%8C%E5%AD%A6%E4%B9%A0%E4%B8%AD%E5%A4%AE%E5%85%9A%E6%A0%A1%EF%BC%88%E5%9B%BD%E5%AE%B6%E8%A1%8C%E6%94%BF%E5%AD%A6%E9%99%A2%EF%BC%89%E5%88%86%E7%AE%A1%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C%E7%9A%84%E5%89%AF%E6%A0%A1%E9%95%BF%EF%BC%88%E5%89%AF%E9%99%A2%E9%95%BF%EF%BC%89%E8%B0%A2%E6%98%A5%E6%B6%9B%E6%95%99%E6%8E%88%E8%AE%B2%E6%8E%88%E7%9A%84%E4%B8%93%E9%A2%98%E8%AF%BE%E7%A8%8B%EF%BC%8C%E5%90%84%E5%9F%BA%E5%B1%82%E5%85%9A%E7%BB%84%E7%BB%87%E5%BC%80%E5%B1%95%E4%BA%A4%E6%B5%81%E7%A0%94%E8%AE%A8%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22news-7%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22campus%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%A0%A1%E5%9B%AD%E5%8A%A8%E6%80%81%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%AD%A6%E6%A0%A1%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%85%9A%E5%A7%94%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%85%A8%E4%BD%93%EF%BC%88%E6%89%A9%E5%A4%A7%EF%BC%89%E4%BC%9A%E8%AE%AE%E5%AE%A1%E8%AE%AE%E9%80%9A%E8%BF%87%E3%80%8A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%8F%91%E5%B1%95%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92%E3%80%8B%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.uestc.edu.cn%2Finfo%2F1002%2F46601.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E6%88%90%E7%94%B5%E6%96%B0%E9%97%BB%E7%BD%91%20%C2%B7%20%E7%84%A6%E7%82%B9%E6%96%B0%E9%97%BB%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8815%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-15%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%2212%E6%9C%8814%E6%97%A5%EF%BC%8C%E4%B8%AD%E5%9B%BD%E5%85%B1%E4%BA%A7%E5%85%9A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%A7%94%E5%91%98%E4%BC%9A%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%85%A8%E4%BD%93%EF%BC%88%E6%89%A9%E5%A4%A7%EF%BC%89%E4%BC%9A%E8%AE%AE%E5%9C%A8%E6%B8%85%E6%B0%B4%E6%B2%B3%E6%A0%A1%E5%8C%BA%E5%8F%AC%E5%BC%80%E3%80%82%E6%A0%A1%E5%85%9A%E5%A7%94%E4%B9%A6%E8%AE%B0%E6%9B%B9%E8%90%8D%E4%B8%BB%E6%8C%81%E5%B9%B6%E8%AE%B2%E8%AF%9D%EF%BC%8C%E4%BC%9A%E8%AE%AE%E5%AE%A1%E8%AE%AE%E9%80%9A%E8%BF%87%E3%80%8A%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%8F%91%E5%B1%95%E2%80%9C%E5%8D%81%E4%BA%94%E4%BA%94%E2%80%9D%E8%A7%84%E5%88%92%E3%80%8B%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22research-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22research%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E7%A7%91%E7%A0%94%E8%A7%86%E9%87%8E%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%8C%E6%9C%80%E6%96%B0%20Nature%20Photonics%EF%BC%81%22%2C%0A%20%20%20%20%20%20%22subtitle%22%3A%20%22VO%E2%82%82%20%E5%8A%A8%E6%80%81%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E4%BD%93%EF%BC%8C%E8%AE%A9%E4%B8%AD%E7%BA%A2%E5%A4%96%E6%BF%80%E5%85%89%E5%99%A8%E5%85%BC%E5%BE%97%E9%AB%98%E5%B3%B0%E5%80%BC%E5%8A%9F%E7%8E%87%E4%B8%8E%E5%A4%A7%E8%84%89%E5%86%B2%E8%83%BD%E9%87%8F%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20261208A04QB100%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E9%AB%98%E5%88%86%E5%AD%90%E7%A7%91%E5%AD%A6%E5%89%8D%E6%B2%BF%EF%BC%88%E8%85%BE%E8%AE%AF%E6%96%B0%E9%97%BB%E8%BD%AC%E8%BD%BD%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.qq.com%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20false%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%888%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-08%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E9%9F%A6%E6%99%A8%E6%95%99%E6%8E%88%E3%80%81%E7%8E%8B%E4%B8%9C%E5%8D%87%E5%89%AF%E6%95%99%E6%8E%88%E4%B8%8E%E4%B8%AD%E7%A7%91%E9%99%A2%E4%B8%8A%E6%B5%B7%E7%A1%85%E9%85%B8%E7%9B%90%E7%A0%94%E7%A9%B6%E6%89%80%E6%9B%B9%E9%80%8A%E7%A0%94%E7%A9%B6%E5%91%98%E3%80%81%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%9B%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E4%BB%87%E6%88%90%E4%BC%9F%E6%95%99%E6%8E%88%E5%90%88%E4%BD%9C%EF%BC%8C%E6%8F%90%E5%87%BA%E2%80%9C%E5%8A%A8%E6%80%81%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E4%BD%93%E2%80%9D%E6%A6%82%E5%BF%B5%E3%80%82%E7%A0%94%E7%A9%B6%E5%9B%A2%E9%98%9F%E5%9F%BA%E4%BA%8E%E4%BA%8C%E6%B0%A7%E5%8C%96%E9%92%92%E7%BB%9D%E7%BC%98%E4%BD%93%E2%80%94%E9%87%91%E5%B1%9E%E7%9B%B8%E5%8F%98%EF%BC%8C%E5%9C%A8%202.8%20%CE%BCm%20%E6%B3%A2%E6%AE%B5%E5%AE%9E%E7%8E%B0%E7%BA%A6%2093.2%25%20%E8%B0%83%E5%88%B6%E6%B7%B1%E5%BA%A6%E7%9A%84%20VO%E2%82%82%20%E5%8F%AF%E9%A5%B1%E5%92%8C%E5%90%B8%E6%94%B6%E9%95%9C%EF%BC%8C%E5%B9%B6%E7%94%A8%E4%BA%8E%E8%A2%AB%E5%8A%A8%E8%B0%83%20Q%20%E4%B8%AD%E7%BA%A2%E5%A4%96%E5%85%89%E7%BA%A4%E6%BF%80%E5%85%89%E5%99%A8%E3%80%82%22%2C%0A%20%20%20%20%20%20%22metrics%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%5B%2293.2%25%22%2C%20%22%E8%B0%83%E5%88%B6%E6%B7%B1%E5%BA%A6%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%2219%20ns%22%2C%20%22%E8%84%89%E5%86%B2%E5%AE%BD%E5%BA%A6%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%226.31%20%CE%BCJ%22%2C%20%22%E5%8D%95%E8%84%89%E5%86%B2%E8%83%BD%E9%87%8F%22%5D%2C%0A%20%20%20%20%20%20%20%20%5B%22332%20W%22%2C%20%22%E5%B3%B0%E5%80%BC%E5%8A%9F%E7%8E%87%22%5D%0A%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%22caveat%22%3A%20%22%E7%AC%AC%E4%B8%89%E6%96%B9%E5%AD%A6%E6%9C%AF%E5%85%AC%E4%BC%97%E5%8F%B7%E6%8A%A5%E9%81%93%EF%BC%8C%E8%AE%BA%E6%96%87%E4%BF%A1%E6%81%AF%E8%AF%B7%E4%BB%A5%20Nature%20Photonics%20%E5%8E%9F%E6%96%87%E4%B8%BA%E5%87%86%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22research-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22research%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E7%A7%91%E7%A0%94%E8%A7%86%E9%87%8E%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22pink%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E5%91%A8%E6%B6%9B%E8%B0%88AI%E5%AA%92%E4%BD%93%E8%BD%AC%E5%9E%8B%EF%BC%9A%E5%91%8A%E5%88%AB%E4%BB%BB%E5%8A%A1%E5%9E%8B%E6%8B%BC%E5%87%91%EF%BC%8C%E6%9D%83%E5%A8%81%E8%AF%AD%E6%96%99%E4%B8%8E%E7%9C%9F%E5%AE%9E%E5%9C%BA%E6%99%AF%E6%88%90%E5%85%B3%E9%94%AE%E7%AA%81%E7%A0%B4%E5%8F%A3%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fnews.pconline.com.cn%2F2188%2F21881582.html%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22PConline%20%E5%A4%AA%E5%B9%B3%E6%B4%8B%E7%A7%91%E6%8A%80%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22news.pconline.com.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20false%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8825%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-25%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%9C%A82026%E6%99%BA%E5%AA%92%E4%BD%9350%E4%BA%BA%E4%BC%9A%E8%AE%AE%E4%B8%8A%EF%BC%8C%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E6%8E%88%E5%91%A8%E6%B6%9B%E6%8C%87%E5%87%BA%EF%BC%8CAI%20%E5%8A%A9%E5%8A%9B%E5%AA%92%E4%BD%93%E9%9C%80%E4%BB%8E%E5%8D%95%E7%82%B9%E8%BE%85%E5%8A%A9%E8%BF%88%E5%90%91%E7%B2%BE%E5%93%81%E5%8C%96%E7%94%9F%E4%BA%A7%E4%B8%8E%E4%B8%80%E7%AB%99%E5%BC%8F%E6%96%B9%E6%A1%88%E3%80%82%E4%BB%96%E5%BC%BA%E8%B0%83%EF%BC%8C%E5%AA%92%E4%BD%93%E6%95%B0%E6%8D%AE%E8%B5%84%E4%BA%A7%E5%8C%96%E7%9A%84%E5%85%B3%E9%94%AE%E5%9C%A8%E4%BA%8E%E6%89%93%E9%80%A0%E6%9D%83%E5%A8%81%E7%8B%AC%E7%89%B9%E8%AF%AD%E6%96%99%EF%BC%8C%E5%B9%B6%E6%8E%A2%E7%B4%A2%E5%9F%BA%E4%BA%8E%20RAG%20%E7%9A%84%E6%94%B6%E8%B4%B9%E6%A8%A1%E5%BC%8F%EF%BC%9B%E9%92%88%E5%AF%B9%20AI%20%E5%B9%BB%E8%A7%89%EF%BC%8C%E4%BB%96%E6%8F%90%E5%87%BA%E4%BE%9D%E6%89%98%E5%8F%AF%E4%BF%A1%E6%95%B0%E6%8D%AE%E5%BA%93%E5%92%8C%E2%80%9C%E5%88%86%E6%AD%A7%E4%BB%B2%E8%A3%81%E6%9C%BA%E5%88%B6%E2%80%9D%E5%8A%A0%E4%BB%A5%E7%BC%93%E8%A7%A3%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-1%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22peach%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%222026%E5%B9%B4%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E2%80%9C%E5%8D%93%E8%B6%8A%E6%95%99%E5%AD%A6%E5%A5%96%E2%80%9D%E2%80%9C%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9%E5%88%9B%E6%96%B0%E7%A4%BA%E8%8C%83%E5%A5%96%E2%80%9D%E2%80%9C%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E2%80%9D%E6%8B%9F%E8%8E%B7%E5%A5%96%E4%BA%BA%E5%91%98%E5%85%AC%E7%A4%BA%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.jwc.uestc.edu.cn%2Finfo%2F1128%2F24662.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E5%8A%A1%E5%A4%84%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22www.jwc.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%22%E7%BA%A6%2012%E6%9C%8830%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-30%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E6%95%99%E5%8A%A1%E5%A4%84%E5%8F%91%E5%B8%832026%E5%B9%B4%E2%80%9C%E5%8D%93%E8%B6%8A%E6%95%99%E5%AD%A6%E5%A5%96%E2%80%9D%E2%80%9C%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9%E5%88%9B%E6%96%B0%E7%A4%BA%E8%8C%83%E5%A5%96%E2%80%9D%E2%80%9C%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E2%80%9D%E6%8B%9F%E8%8E%B7%E5%A5%96%E4%BA%BA%E5%91%98%E5%85%AC%E7%A4%BA%E3%80%82%E6%A3%80%E7%B4%A2%E6%91%98%E8%A6%81%E6%98%BE%E7%A4%BA%EF%BC%8C%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%9A%E4%BF%A1%E5%B7%A5%E7%A8%8B%E5%AD%A6%E9%99%A2%E8%A6%83%E6%98%8A%E6%B4%81%E4%BD%8D%E5%88%97%E6%9C%AC%E7%A7%91%E7%94%9F%E5%88%9B%E6%96%B0%E8%83%BD%E5%8A%9B%E5%9F%B9%E5%85%BB%E5%A5%96%E5%90%8D%E5%8D%95%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-2%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22sky%22%2C%0A%20%20%20%20%20%20%22wide%22%3A%20true%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62026%E5%B9%B4%E6%96%B0%E5%A2%9E%E5%AD%A6%E5%A3%AB%E5%AD%A6%E4%BD%8D%E6%8E%88%E4%BA%88%E4%B8%93%E4%B8%9A%E5%85%AC%E7%A4%BA%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fwww.jwc.uestc.edu.cn%2Finfo%2F1121%2F24656.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E6%95%99%E5%8A%A1%E5%A4%84%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22www.jwc.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%22%E7%BA%A6%2012%E6%9C%8826%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-26%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%BB%8F%E4%B8%93%E5%AE%B6%E7%BB%84%E8%AF%84%E5%AE%A1%E3%80%81%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E5%AD%A6%E4%BD%8D%E8%AF%84%E5%AE%9A%E5%A7%94%E5%91%98%E4%BC%9A%E5%AE%A1%E6%A0%B8%EF%BC%8C%E5%90%8C%E6%84%8F%E6%96%B0%E5%A2%9E%204%20%E4%B8%AA%E4%B8%93%E4%B8%9A%E4%B8%BA%E5%AD%A6%E5%A3%AB%E5%AD%A6%E4%BD%8D%E6%8E%88%E4%BA%88%E4%B8%93%E4%B8%9A%EF%BC%8C%E7%8E%B0%E4%BA%88%E5%85%AC%E7%A4%BA%E3%80%82%22%2C%0A%20%20%20%20%20%20%22majors%22%3A%20%5B%22%E4%BD%8E%E7%A9%BA%E6%8A%80%E6%9C%AF%E4%B8%8E%E5%B7%A5%E7%A8%8B%22%2C%20%22%E9%87%8F%E5%AD%90%E4%BF%A1%E6%81%AF%E7%A7%91%E5%AD%A6%22%2C%20%22%E5%A4%A7%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86%E4%B8%8E%E5%BA%94%E7%94%A8%22%2C%20%22%E4%BE%9B%E5%BA%94%E9%93%BE%E7%AE%A1%E7%90%86%22%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-3%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22yellow%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62026%E5%B9%B412%E6%9C%88%E6%AF%95%E4%B8%9A%E7%A0%94%E7%A9%B6%E7%94%9F%E7%A6%BB%E6%A0%A1%E6%89%8B%E7%BB%AD%E5%8A%9E%E7%90%86%E6%8C%87%E5%8D%97%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fgr.uestc.edu.cn%2Finfo%2F1087%2F7176.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E9%99%A2%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22gr.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2212%E6%9C%8822%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-12-22%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%222026%E5%B9%B412%E6%9C%88%E6%AF%95%E4%B8%9A%E7%A0%94%E7%A9%B6%E7%94%9F%E4%BB%8E%E5%8D%B3%E6%97%A5%E8%B5%B7%E5%8F%AF%E6%8C%89%E6%8C%87%E5%8D%97%E6%8F%90%E5%89%8D%E5%8A%9E%E7%90%86%E9%83%A8%E5%88%86%E7%A6%BB%E6%A0%A1%E6%89%8B%E7%BB%AD%EF%BC%8C%E6%89%80%E6%9C%89%E7%8E%AF%E8%8A%82%E5%BA%94%E5%9C%A8%E6%9C%AC%E5%AD%A6%E6%9C%9F%E7%BB%93%E6%9D%9F%E5%89%8D%E5%8A%9E%E7%90%86%E5%AE%8C%E6%AF%95%E3%80%82%E7%9B%B8%E5%85%B3%E4%BA%8B%E9%A1%B9%E9%80%9A%E8%BF%87%E7%A0%94%E7%A9%B6%E7%94%9F%E6%95%99%E8%82%B2%E7%BB%BC%E5%90%88%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%EF%BC%88GMIS%20%E7%B3%BB%E7%BB%9F%EF%BC%89%E5%8A%9E%E7%90%86%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-4%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22lav%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62027%E7%BA%A7%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E6%8A%A5%E5%90%8D%E9%80%9A%E7%9F%A5%EF%BC%88%E7%A7%8B%E5%AD%A3%E6%89%B9%E6%AC%A1%EF%BC%89%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fyz.uestc.edu.cn%2Finfo%2F1004%2F6018.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22yz.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2210%E6%9C%8827%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-10-27%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E5%AD%A6%E6%A0%A1%E5%8F%91%E5%B8%832027%E7%BA%A7%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E6%8A%A5%E5%90%8D%E9%80%9A%E7%9F%A5%EF%BC%88%E7%A7%8B%E5%AD%A3%E6%89%B9%E6%AC%A1%EF%BC%89%E3%80%82%E7%A1%95%E5%8D%9A%E8%BF%9E%E8%AF%BB%E6%8A%A5%E5%90%8D%E6%97%B6%E9%97%B4%E4%B8%BA2026%E5%B9%B410%E2%80%9411%E6%9C%88%EF%BC%9B%E6%99%AE%E9%80%9A%E6%8B%9B%E8%80%83%E5%88%86%E4%B8%BA2026%E5%B9%B4%E7%A7%8B%E5%AD%A3%E5%92%8C2027%E5%B9%B4%E6%98%A5%E5%AD%A3%E4%B8%A4%E4%B8%AA%E6%89%B9%E6%AC%A1%EF%BC%8C%E5%85%B7%E4%BD%93%E6%8A%A5%E8%80%83%E8%A6%81%E6%B1%82%E8%AF%A6%E8%A7%81%E5%AD%A6%E6%A0%A1%E5%92%8C%E6%8B%9B%E7%94%9F%E5%AD%A6%E9%99%A2%E5%90%8E%E7%BB%AD%E5%8F%91%E5%B8%83%E7%9A%84%E9%80%9A%E7%9F%A5%E3%80%82%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%22id%22%3A%20%22academics-5%22%2C%0A%20%20%20%20%20%20%22category%22%3A%20%22academics%22%2C%0A%20%20%20%20%20%20%22category_label%22%3A%20%22%E6%95%99%E5%AD%A6%E6%8B%9B%E7%94%9F%22%2C%0A%20%20%20%20%20%20%22tone%22%3A%20%22mint%22%2C%0A%20%20%20%20%20%20%22title%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A62027%E5%B9%B4%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%AB%A0%E7%A8%8B%22%2C%0A%20%20%20%20%20%20%22url%22%3A%20%22https%3A%2F%2Fyz.uestc.edu.cn%2Finfo%2F1081%2F5968.htm%22%2C%0A%20%20%20%20%20%20%22source%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%22%2C%0A%20%20%20%20%20%20%22domain%22%3A%20%22yz.uestc.edu.cn%22%2C%0A%20%20%20%20%20%20%22official%22%3A%20true%2C%0A%20%20%20%20%20%20%22date_label%22%3A%20%2210%E6%9C%888%E6%97%A5%22%2C%0A%20%20%20%20%20%20%22date_iso%22%3A%20%222026-10-08%22%2C%0A%20%20%20%20%20%20%22summary%22%3A%20%22%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%BD%91%E5%8F%91%E5%B8%832027%E5%B9%B4%E7%A1%95%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F%E6%8B%9B%E7%94%9F%E7%AB%A0%E7%A8%8B%E3%80%82%E5%AD%A6%E6%A0%A1%E5%A7%8B%E5%BB%BA%E4%BA%8E1956%E5%B9%B4%EF%BC%8C%E5%8E%9F%E5%90%8D%E6%88%90%E9%83%BD%E7%94%B5%E8%AE%AF%E5%B7%A5%E7%A8%8B%E5%AD%A6%E9%99%A2%EF%BC%8C%E6%98%AF%E6%95%99%E8%82%B2%E9%83%A8%E7%9B%B4%E5%B1%9E%E5%85%A8%E5%9B%BD%E9%87%8D%E7%82%B9%E5%A4%A7%E5%AD%A6%EF%BC%8C%E9%A6%96%E6%89%B9%E5%9B%BD%E5%AE%B6%E2%80%9C211%E5%B7%A5%E7%A8%8B%E2%80%9D%E2%80%9C985%E5%B7%A5%E7%A8%8B%E2%80%9D%E5%92%8C%E2%80%9C%E5%8F%8C%E4%B8%80%E6%B5%81%E2%80%9D%E5%BB%BA%E8%AE%BE%E9%AB%98%E6%A0%A1%E3%80%82%22%0A%20%20%20%20%7D%0A%20%20%5D%0A%7D%0A" download="uestc-curated.json">精选数据（JSON）</a>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </nav>
+    <p class="footer-disclaimer">本页为检索结果汇编，并非电子科技大学官方发布页面；带“第三方”标识的内容请以原始来源为准。</p>
+  </div>
+</footer>
+
+<script type="application/json" id="curated-data">{
+  "meta": {
+    "title": "电子科技大学 · 最新动态精选",
+    "engine": "AnySearch Search API",
+    "endpoint": "https://api.anysearch.com/v1/search",
+    "retrieved_at": "2027-01-01T03:06:00+08:00",
+    "retrieved_label": "2027-01-01 03:06（北京时间）",
+    "api_calls": 6,
+    "stored_queries": [
+      "电子科技大学 最新 新闻 2026年12月",
+      "电子科技大学 科研成果 突破 2026",
+      "电子科技大学 学院 活动 会议 2026年12月",
+      "电子科技大学 2027 招生 教学 通知 公示"
+    ],
+    "raw_results_unique_urls": 42,
+    "curated_items": 14,
+    "note": "页面为 AnySearch 检索结果汇编，并非电子科技大学官方发布页面；带“第三方”标识的条目为媒体或自媒体来源，建议以原文与学校官方发布为准。"
+  },
+  "items": [
+    {
+      "id": "news-1",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "lav",
+      "title": "学校党委理论学习中心组深入学习贯彻习近平总书记对高校思想政治工作作出的重要指示精神",
+      "url": "https://news.uestc.edu.cn/info/1002/47103.htm",
+      "source": "成电新闻网 · 焦点新闻",
+      "domain": "news.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月31日",
+      "date_iso": "2026-12-31",
+      "summary": "学校党委理论学习中心组召开集体学习会议，深入学习贯彻习近平总书记对高校思想政治工作作出的重要指示精神，贯通学习全国高校思想政治工作会议精神。"
+    },
+    {
+      "id": "news-2",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "peach",
+      "wide": true,
+      "title": "学校开展2026年实验室安全教育培训暨应急演练",
+      "url": "https://news.uestc.edu.cn/info/1003/47139.htm",
+      "source": "成电新闻网",
+      "domain": "news.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月29日",
+      "date_iso": "2026-12-29",
+      "summary": "12月29日，2026年实验室安全教育培训暨应急演练在清水河校区举行。副校长罗光春出席并讲话，相关职能部门、学院负责人，安全管理人员及实验室师生参加。",
+      "facts": [
+        ["时间", "12月29日"],
+        ["地点", "清水河校区"],
+        ["规模", "600 余名师生"]
+      ]
+    },
+    {
+      "id": "news-3",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "pink",
+      "title": "学校承办2026“金砖未来”科幻创作创新赛项颁奖典礼暨系列活动",
+      "url": "https://news.uestc.edu.cn/info/1004/47138.htm",
+      "source": "成电新闻网",
+      "domain": "news.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月25日—27日",
+      "date_iso": "2026-12-27",
+      "summary": "12月25日至27日，2026一带一路暨金砖国家技能发展与技术创新大赛“金砖未来”科幻创作创新赛项颁奖典礼暨系列活动在电子科技大学清水河校区举行。"
+    },
+    {
+      "id": "news-4",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "sky",
+      "title": "电子科技大学外国语学院签署语言科学交叉学科建设与人才培养跨校协同战略合作",
+      "url": "https://www.fl.uestc.edu.cn/info/1019/10519.htm",
+      "source": "电子科技大学外国语学院",
+      "domain": "fl.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月24日",
+      "date_iso": "2026-12-24",
+      "summary": "2026年12月23日至25日，中国语言科学大会在江苏师范大学举行。12月24日下午，大会举行成果发布暨签约仪式，首项议程为语言科学交叉学科建设与人才培养跨校协同战略合作签约。"
+    },
+    {
+      "id": "news-5",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "mint",
+      "title": "数学学院召开专业建设与课程改革研讨会",
+      "url": "https://www.math.uestc.edu.cn/info/1033/10481.htm",
+      "source": "电子科技大学数学学院",
+      "domain": "math.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月24日",
+      "date_iso": "2026-12-24",
+      "summary": "12月24日，数学学院召开专业建设与课程改革研讨会。会议由院长徐立伟主持，近三十位教师参加，聚焦人工智能背景下数学专业建设与课程改革相关议题。"
+    },
+    {
+      "id": "news-6",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "yellow",
+      "title": "学校基层党组织开展2026年第三次集中大课交流研讨（二）",
+      "url": "https://news.uestc.edu.cn/info/1047/47121.htm",
+      "source": "成电新闻网",
+      "domain": "news.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月22日",
+      "date_iso": "2026-12-22",
+      "summary": "12月22日，学校举行2026年党员基本培训第三次集中大课，学习中央党校（国家行政学院）分管日常工作的副校长（副院长）谢春涛教授讲授的专题课程，各基层党组织开展交流研讨。"
+    },
+    {
+      "id": "news-7",
+      "category": "campus",
+      "category_label": "校园动态",
+      "tone": "lav",
+      "title": "学校第十届党委第三次全体（扩大）会议审议通过《电子科技大学发展“十五五”规划》",
+      "url": "https://news.uestc.edu.cn/info/1002/46601.htm",
+      "source": "成电新闻网 · 焦点新闻",
+      "domain": "news.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月15日",
+      "date_iso": "2026-12-15",
+      "summary": "12月14日，中国共产党电子科技大学第十届委员会第三次全体（扩大）会议在清水河校区召开。校党委书记曹萍主持并讲话，会议审议通过《电子科技大学发展“十五五”规划》。"
+    },
+    {
+      "id": "research-1",
+      "category": "research",
+      "category_label": "科研视野",
+      "tone": "mint",
+      "wide": true,
+      "title": "电子科技大学，最新 Nature Photonics！",
+      "subtitle": "VO₂ 动态可饱和吸收体，让中红外激光器兼得高峰值功率与大脉冲能量",
+      "url": "https://news.qq.com/rain/a/20261208A04QB100",
+      "source": "高分子科学前沿（腾讯新闻转载）",
+      "domain": "news.qq.com",
+      "official": false,
+      "date_label": "12月8日",
+      "date_iso": "2026-12-08",
+      "summary": "电子科技大学韦晨教授、王东升副教授与中科院上海硅酸盐研究所曹逊研究员、新加坡国立大学仇成伟教授合作，提出“动态可饱和吸收体”概念。研究团队基于二氧化钒绝缘体—金属相变，在 2.8 μm 波段实现约 93.2% 调制深度的 VO₂ 可饱和吸收镜，并用于被动调 Q 中红外光纤激光器。",
+      "metrics": [
+        ["93.2%", "调制深度"],
+        ["19 ns", "脉冲宽度"],
+        ["6.31 μJ", "单脉冲能量"],
+        ["332 W", "峰值功率"]
+      ],
+      "caveat": "第三方学术公众号报道，论文信息请以 Nature Photonics 原文为准。"
+    },
+    {
+      "id": "research-2",
+      "category": "research",
+      "category_label": "科研视野",
+      "tone": "pink",
+      "title": "周涛谈AI媒体转型：告别任务型拼凑，权威语料与真实场景成关键突破口",
+      "url": "https://news.pconline.com.cn/2188/21881582.html",
+      "source": "PConline 太平洋科技",
+      "domain": "news.pconline.com.cn",
+      "official": false,
+      "date_label": "12月25日",
+      "date_iso": "2026-12-25",
+      "summary": "在2026智媒体50人会议上，电子科技大学教授周涛指出，AI 助力媒体需从单点辅助迈向精品化生产与一站式方案。他强调，媒体数据资产化的关键在于打造权威独特语料，并探索基于 RAG 的收费模式；针对 AI 幻觉，他提出依托可信数据库和“分歧仲裁机制”加以缓解。"
+    },
+    {
+      "id": "academics-1",
+      "category": "academics",
+      "category_label": "教学招生",
+      "tone": "peach",
+      "title": "2026年电子科技大学“卓越教学奖”“教学改革创新示范奖”“本科生创新能力培养奖”拟获奖人员公示",
+      "url": "https://www.jwc.uestc.edu.cn/info/1128/24662.htm",
+      "source": "电子科技大学教务处",
+      "domain": "www.jwc.uestc.edu.cn",
+      "official": true,
+      "date_label": "约 12月30日",
+      "date_iso": "2026-12-30",
+      "summary": "教务处发布2026年“卓越教学奖”“教学改革创新示范奖”“本科生创新能力培养奖”拟获奖人员公示。检索摘要显示，信息与通信工程学院覃昊洁位列本科生创新能力培养奖名单。"
+    },
+    {
+      "id": "academics-2",
+      "category": "academics",
+      "category_label": "教学招生",
+      "tone": "sky",
+      "wide": true,
+      "title": "电子科技大学2026年新增学士学位授予专业公示",
+      "url": "https://www.jwc.uestc.edu.cn/info/1121/24656.htm",
+      "source": "电子科技大学教务处",
+      "domain": "www.jwc.uestc.edu.cn",
+      "official": true,
+      "date_label": "约 12月26日",
+      "date_iso": "2026-12-26",
+      "summary": "经专家组评审、电子科技大学学位评定委员会审核，同意新增 4 个专业为学士学位授予专业，现予公示。",
+      "majors": ["低空技术与工程", "量子信息科学", "大数据管理与应用", "供应链管理"]
+    },
+    {
+      "id": "academics-3",
+      "category": "academics",
+      "category_label": "教学招生",
+      "tone": "yellow",
+      "title": "电子科技大学2026年12月毕业研究生离校手续办理指南",
+      "url": "https://gr.uestc.edu.cn/info/1087/7176.htm",
+      "source": "电子科技大学研究生院",
+      "domain": "gr.uestc.edu.cn",
+      "official": true,
+      "date_label": "12月22日",
+      "date_iso": "2026-12-22",
+      "summary": "2026年12月毕业研究生从即日起可按指南提前办理部分离校手续，所有环节应在本学期结束前办理完毕。相关事项通过研究生教育综合管理系统（GMIS 系统）办理。"
+    },
+    {
+      "id": "academics-4",
+      "category": "academics",
+      "category_label": "教学招生",
+      "tone": "lav",
+      "title": "电子科技大学2027级博士研究生招生报名通知（秋季批次）",
+      "url": "https://yz.uestc.edu.cn/info/1004/6018.htm",
+      "source": "电子科技大学研究生招生网",
+      "domain": "yz.uestc.edu.cn",
+      "official": true,
+      "date_label": "10月27日",
+      "date_iso": "2026-10-27",
+      "summary": "学校发布2027级博士研究生招生报名通知（秋季批次）。硕博连读报名时间为2026年10—11月；普通招考分为2026年秋季和2027年春季两个批次，具体报考要求详见学校和招生学院后续发布的通知。"
+    },
+    {
+      "id": "academics-5",
+      "category": "academics",
+      "category_label": "教学招生",
+      "tone": "mint",
+      "title": "电子科技大学2027年硕士研究生招生章程",
+      "url": "https://yz.uestc.edu.cn/info/1081/5968.htm",
+      "source": "电子科技大学研究生招生网",
+      "domain": "yz.uestc.edu.cn",
+      "official": true,
+      "date_label": "10月8日",
+      "date_iso": "2026-10-08",
+      "summary": "电子科技大学研究生招生网发布2027年硕士研究生招生章程。学校始建于1956年，原名成都电讯工程学院，是教育部直属全国重点大学，首批国家“211工程”“985工程”和“双一流”建设高校。"
+    }
+  ]
+}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Theme toggle ---------- */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+  var themeToggleText = document.getElementById('themeToggleText');
+
+  function syncThemeButton() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeToggleText.textContent = dark ? '浅色模式' : '深色模式';
+    themeToggle.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+  }
+
+  themeToggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('uestc-theme', next); } catch (e) {}
+    syncThemeButton();
+  });
+  syncThemeButton();
+
+  /* ---------- Data & helpers ---------- */
+  var payload = JSON.parse(document.getElementById('curated-data').textContent);
+  var items = (payload.items || []).map(function (item, index) {
+    return Object.assign({}, item, { _order: index, _haystack: '' });
+  }).sort(function (a, b) {
+    return String(b.date_iso).localeCompare(String(a.date_iso)) || a._order - b._order;
+  });
+
+  var categoryLabels = {};
+  items.forEach(function (item) { categoryLabels[item.category] = item.category_label; });
+
+  function normalize(value) {
+    var s = String(value == null ? '' : value);
+    if (s.normalize) { s = s.normalize('NFKC'); }
+    return s.toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) { node.className = className; }
+    if (text !== undefined) { node.textContent = text; }
+    return node;
+  }
+
+  function makeIcon(name) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-' + name);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  /* ---------- Build card ---------- */
+  function buildCard(item) {
+    var card = make('article', 'card tone-' + item.tone);
+    card.dataset.category = item.category;
+    card.dataset.id = item.id;
+    card.setAttribute('aria-labelledby', 'title-' + item.id);
+
+    var top = make('div', 'card-top');
+    top.appendChild(make('span', 'pill pill-cat', item.category_label));
+    var badge = make('span', 'pill ' + (item.official ? 'pill-official' : 'pill-third'));
+    badge.appendChild(makeIcon(item.official ? 'check' : 'info'));
+    badge.appendChild(document.createTextNode(item.official ? '官方来源' : '第三方'));
+    top.appendChild(badge);
+    card.appendChild(top);
+
+    var title = make('h3', 'card-title');
+    title.id = 'title-' + item.id;
+    var link = make('a');
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.appendChild(document.createTextNode(item.title));
+    link.appendChild(make('span', 'sr-only', '（在新窗口打开原文）'));
+    title.appendChild(link);
+    card.appendChild(title);
+
+    if (item.subtitle) {
+      card.appendChild(make('p', 'card-subtitle', item.subtitle));
+    }
+
+    card.appendChild(make('p', 'card-summary', item.summary));
+
+    if (item.metrics) {
+      var dl = make('dl', 'metrics');
+      dl.setAttribute('aria-label', '关键指标');
+      item.metrics.forEach(function (pair) {
+        var wrap = make('div', 'metric');
+        wrap.appendChild(make('dt', '', pair[1]));
+        wrap.appendChild(make('dd', '', pair[0]));
+        dl.appendChild(wrap);
+      });
+      card.appendChild(dl);
+    }
+
+    if (item.facts) {
+      var facts = make('ul', 'facts');
+      facts.setAttribute('aria-label', '关键信息');
+      item.facts.forEach(function (pair) {
+        var li = make('li');
+        li.appendChild(make('span', '', pair[0]));
+        li.appendChild(make('strong', '', pair[1]));
+        facts.appendChild(li);
+      });
+      card.appendChild(facts);
+    }
+
+    if (item.majors) {
+      card.appendChild(make('p', 'majors-label', '新增的 ' + item.majors.length + ' 个学士学位授予专业'));
+      var majors = make('ul', 'majors');
+      majors.setAttribute('aria-label', '新增学士学位授予专业');
+      item.majors.forEach(function (name) {
+        majors.appendChild(make('li', '', name));
+      });
+      card.appendChild(majors);
+    }
+
+    if (item.caveat) {
+      var caveat = make('p', 'caveat');
+      caveat.appendChild(makeIcon('info'));
+      caveat.appendChild(make('span', '', item.caveat));
+      card.appendChild(caveat);
+    }
+
+    var foot = make('div', 'card-foot');
+    var source = make('span', 'source');
+    source.appendChild(make('span', 'src-dot'));
+    source.appendChild(document.createTextNode(item.source));
+    foot.appendChild(source);
+
+    var time = make('time', '', item.date_label);
+    time.dateTime = item.date_iso;
+    foot.appendChild(time);
+
+    var read = make('a', 'read-link');
+    read.href = item.url;
+    read.target = '_blank';
+    read.rel = 'noopener noreferrer';
+    read.setAttribute('aria-label', '阅读原文：' + item.title + '（' + item.source + '，在新窗口打开）');
+    read.appendChild(document.createTextNode('阅读原文'));
+    read.appendChild(makeIcon('arrow'));
+    foot.appendChild(read);
+    card.appendChild(foot);
+
+    var parts = [item.title, item.subtitle || '', item.summary, item.source, item.category_label, item.date_label, item.caveat || ''];
+    if (item.facts) { item.facts.forEach(function (pair) { parts.push(pair.join(' ')); }); }
+    if (item.metrics) { item.metrics.forEach(function (pair) { parts.push(pair.join(' ')); }); }
+    if (item.majors) { parts.push(item.majors.join(' ')); }
+    item._haystack = normalize(parts.join(' '));
+    return card;
+  }
+
+  var grid = document.getElementById('newsGrid');
+  var emptyState = document.getElementById('emptyState');
+  var resultSummary = document.getElementById('resultSummary');
+  var searchInput = document.getElementById('searchInput');
+  var clearButton = document.getElementById('clearSearch');
+  var resetButton = document.getElementById('resetFilters');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cardById = {};
+
+  items.forEach(function (item) {
+    var card = buildCard(item);
+    cardById[item.id] = card;
+    grid.appendChild(card);
+  });
+
+  var state = { category: 'all', query: '' };
+
+  function applyFilters() {
+    var tokens = normalize(state.query).trim().split(/\s+/).filter(Boolean);
+    var visible = 0;
+
+    items.forEach(function (item) {
+      var card = cardById[item.id];
+      var catOk = state.category === 'all' || item.category === state.category;
+      var textOk = tokens.length === 0 || tokens.every(function (token) {
+        return item._haystack.indexOf(token) !== -1;
+      });
+      var show = catOk && textOk;
+      card.hidden = !show;
+      if (show) { visible += 1; }
+    });
+
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.dataset.filter === state.category ? 'true' : 'false');
+    });
+
+    var label = state.category === 'all' ? '' : (categoryLabels[state.category] || state.category);
+    var text;
+    if (tokens.length > 0 && label) {
+      text = '在「' + label + '」中找到 ' + visible + ' 条结果';
+    } else if (tokens.length > 0) {
+      text = '找到 ' + visible + ' 条结果';
+    } else if (label) {
+      text = '「' + label + '」共 ' + visible + ' 条 · 按日期由新到旧';
+    } else {
+      text = '共 ' + visible + ' 条精选 · 按日期由新到旧';
+    }
+    resultSummary.textContent = text;
+
+    emptyState.hidden = visible !== 0;
+    grid.hidden = visible === 0;
+    clearButton.hidden = searchInput.value.length === 0;
+  }
+
+  /* Tab counts reflect the data file, even if the data changes later. */
+  tabs.forEach(function (tab) {
+    var filter = tab.dataset.filter;
+    var count = filter === 'all' ? items.length : items.filter(function (item) { return item.category === filter; }).length;
+    var countEl = tab.querySelector('.tab-count');
+    if (countEl) { countEl.textContent = String(count); }
+    tab.addEventListener('click', function () {
+      state.category = filter;
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value;
+    applyFilters();
+  });
+
+  searchInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && searchInput.value !== '') {
+      event.preventDefault();
+      state.query = '';
+      searchInput.value = '';
+      applyFilters();
+    }
+  });
+
+  clearButton.addEventListener('click', function () {
+    state.query = '';
+    searchInput.value = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  resetButton.addEventListener('click', function () {
+    state.category = 'all';
+    state.query = '';
+    searchInput.value = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
